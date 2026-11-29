@@ -23,6 +23,7 @@ export type ModuleKey =
   | "students"
   | "fees"
   | "colleges"
+  | "content"
   | "users"
   | "notices"
   | "settings"
@@ -48,6 +49,7 @@ export const MODULES: ModuleDef[] = [
   { key: "students", label: "Students", href: "/dashboard/students", roles: ["super_admin", "college_admin", "accounts"], group: "Academics" },
   { key: "fees", label: "Fees & Receipts", href: "/dashboard/fees", roles: ["super_admin", "college_admin", "accounts"], group: "Academics" },
   { key: "notices", label: "Notices", href: "/dashboard/notices", roles: [...STAFF, "student"], group: "Academics" },
+  { key: "content", label: "Website Content", href: "/dashboard/content", roles: ["super_admin", "college_admin"], group: "Administration" },
   { key: "colleges", label: "Colleges & Programmes", href: "/dashboard/colleges", roles: ["super_admin", "college_admin"], group: "Administration" },
   { key: "users", label: "Staff & Roles", href: "/dashboard/users", roles: ["super_admin"], group: "Administration" },
   { key: "settings", label: "Settings", href: "/dashboard/settings", roles: [...STAFF, "student"], group: "Administration" },

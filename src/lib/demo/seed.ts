@@ -1,3 +1,4 @@
+import { SEED_GALLERY } from "./gallery";
 import type {
   Activity,
   Application,
@@ -440,6 +441,8 @@ export function createSeed(now = Date.now()): DemoState {
     invoices,
     notices,
     activity,
+    gallery: SEED_GALLERY,
+    content: {},
     counters: { enquiry: 1001 + 72, application: 100, receipt: receiptSeq, student: 1000, invoice: invoices.length, notice: 7, activity: 100, user: 8 },
   };
 }

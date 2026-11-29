@@ -30,6 +30,10 @@ The login page has one-click buttons for each.
 7. Sign in as `nibm.admin@ngi.demo` to show college-level scoping, and as
    `student@ngi.demo` to show the student portal and online payment.
 8. **Apply online** (`/register`) to show a new applicant's portal.
+9. Sign in as `nibm.admin@ngi.demo` → **Website Content**: change the
+   tagline, add an announcement and upload a photo, then open the NIBM page
+   and the public **Gallery** (`/gallery`) to show the changes live. College
+   admins can only edit their own college; the Super Admin can edit all six.
 
 Password reset works too: the demo shows the 6-digit code on screen
 instead of sending an SMS.
