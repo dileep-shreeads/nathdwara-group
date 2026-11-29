@@ -9,7 +9,7 @@ export interface Crumb {
 interface PageHeroProps {
   eyebrow: string;
   title: string;
-  description: string;
+  description: React.ReactNode;
   image?: string;
   breadcrumbs?: Crumb[];
   children?: React.ReactNode;

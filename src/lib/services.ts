@@ -12,9 +12,12 @@
 import { bump, getSessionUserId, getState, resetDemoData, setSessionUserId, setState } from "@/lib/demo/store";
 import { documentChecklist, SESSION_LABEL } from "@/lib/demo/seed";
 import { invoiceTotals } from "@/lib/demo/selectors";
+import { canManageContent } from "@/lib/demo/content";
 import type {
   Application,
   ApplicationStage,
+  ContentOverride,
+  GalleryItem,
   DemoState,
   Enquiry,
   EnquiryStatus,
@@ -619,6 +622,102 @@ export async function deleteNotice(id: string): Promise<Result> {
   await latency();
   setState((draft) => {
     draft.notices = draft.notices.filter((n) => n.id !== id);
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+// ============================================================ WEBSITE CONTENT & GALLERY
+
+const MAX_IMAGE_BYTES = 450_000;
+
+function contentGuard(collegeId: string): Result<never> | null {
+  if (!canManageContent(currentUser(), collegeId)) return fail("You can only edit your own college's content.");
+  return null;
+}
+
+export async function saveContent(collegeId: string, patch: ContentOverride): Promise<Result> {
+  await latency();
+  const denied = contentGuard(collegeId);
+  if (denied) return denied;
+  if (patch.tagline !== undefined && !patch.tagline.trim()) return fail("The tagline can't be empty.");
+  if (patch.about && patch.about.every((p) => !p.trim())) return fail("Add at least one paragraph about the college.");
+  const by = actorName();
+  setState((draft) => {
+    draft.content[collegeId] = {
+      ...draft.content[collegeId],
+      ...patch,
+      about: patch.about?.map((p) => p.trim()).filter(Boolean) ?? draft.content[collegeId]?.about,
+      highlights: patch.highlights?.map((h) => h.trim()).filter(Boolean) ?? draft.content[collegeId]?.highlights,
+      updatedAt: now(),
+      updatedBy: by,
+    };
+    const college = draft.colleges.find((c) => c.id === collegeId)!;
+    log(draft, by, `Updated website content for ${college.shortName}`, `/${collegeId}`);
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+export async function resetContent(collegeId: string): Promise<Result> {
+  await latency();
+  const denied = contentGuard(collegeId);
+  if (denied) return denied;
+  setState((draft) => {
+    delete draft.content[collegeId];
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+export async function addGalleryItem(input: Omit<GalleryItem, "id" | "createdAt" | "uploaded">): Promise<Result<GalleryItem>> {
+  await latency();
+  const denied = contentGuard(input.collegeId);
+  if (denied) return denied;
+  if (!input.title.trim()) return fail("Add a caption for the photo.");
+  if (input.src.startsWith("data:") && input.src.length > MAX_IMAGE_BYTES * 1.37) {
+    return fail("This photo is too large for demo storage. Use a smaller image.");
+  }
+  let item!: GalleryItem;
+  const by = actorName();
+  const saved = setState((draft) => {
+    item = { ...input, title: input.title.trim(), id: `G-${bump(draft, "gallery")}`, uploaded: true, createdAt: now() };
+    draft.gallery.unshift(item);
+    log(draft, by, `Added photo "${item.title}" to the gallery`, "/gallery");
+    return draft;
+  });
+  if (!saved) {
+    setState((draft) => {
+      draft.gallery = draft.gallery.filter((g) => g.id !== item.id);
+      return draft;
+    });
+    return fail("Browser storage is full. Delete some uploaded photos and try again.");
+  }
+  return { ok: true, data: item };
+}
+
+export async function updateGalleryItem(id: string, patch: Pick<GalleryItem, "title" | "category" | "date">): Promise<Result> {
+  await latency();
+  const item = getState().gallery.find((g) => g.id === id);
+  if (!item) return fail("Photo not found.");
+  const denied = contentGuard(item.collegeId);
+  if (denied) return denied;
+  if (!patch.title.trim()) return fail("Add a caption for the photo.");
+  setState((draft) => {
+    Object.assign(draft.gallery.find((g) => g.id === id)!, { ...patch, title: patch.title.trim() });
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+export async function deleteGalleryItem(id: string): Promise<Result> {
+  await latency();
+  const item = getState().gallery.find((g) => g.id === id);
+  if (!item) return fail("Photo not found.");
+  const denied = contentGuard(item.collegeId);
+  if (denied) return denied;
+  setState((draft) => {
+    draft.gallery = draft.gallery.filter((g) => g.id !== id);
     return draft;
   });
   return { ok: true, data: undefined };

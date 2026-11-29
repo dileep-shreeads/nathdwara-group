@@ -17,6 +17,8 @@ import {
   Users,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { CollegeGallery, LiveAbout, LiveAnnouncement, LiveHighlights, LiveTagline } from "@/components/LiveInstitution";
+import { SEED_GALLERY } from "@/lib/demo/gallery";
 import { CtaBand, Section, SectionHeading } from "@/components/ui";
 import { INSTITUTION_CATEGORIES, NGI_INSTITUTIONS } from "@/data/ngiData";
 import {
@@ -74,6 +76,9 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
     (site.programmes?.length ?? 0) > 1 &&
     (site.programmes ?? []).some((programme) => programme.fee !== "On enquiry");
 
+  // Seeded photos decide whether the section shows; uploads appear once the page is open.
+  const hasGallery = SEED_GALLERY.some((g) => g.collegeId === institution.id);
+
   const sections = [
     { id: "overview", label: "Overview", show: true },
     { id: "leadership", label: "Leadership", show: Boolean(site.messages?.length) },
@@ -82,6 +87,7 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
     { id: "labs", label: "Labs", show: Boolean(site.labs?.length) },
     { id: "library", label: "Library", show: Boolean(site.library?.length) },
     { id: "placements", label: "Placements", show: Boolean(site.placementNotes?.length) },
+    { id: "gallery", label: "Gallery", show: hasGallery },
     { id: "documents", label: "Documents", show: Boolean(site.documents?.length) },
     { id: "contact", label: "Contact", show: true },
   ].filter((section) => section.show);
@@ -94,7 +100,11 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
       <PageHero
         eyebrow={`${INSTITUTION_CATEGORIES[institution.category]} · ${institution.shortName}`}
         title={institution.name}
-        description={`${site.tagline}. ${institution.location}, ${institution.district}, ${institution.state}.`}
+        description={
+          <>
+            <LiveTagline collegeId={institution.id} />. {institution.location}, {institution.district}, {institution.state}.
+          </>
+        }
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Colleges", href: "/institutions" },
@@ -114,6 +124,8 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
           <Phone className="h-4 w-4" /> {site.phone ?? SITE_CONTACT.admissionPhone}
         </a>
       </PageHero>
+
+      <LiveAnnouncement collegeId={institution.id} />
 
       {/* Quick facts */}
       <div className="border-b border-line bg-white">
@@ -156,11 +168,7 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
           <div>
             <SectionHeading eyebrow={`Welcome to ${institution.shortName}`} title="About the institution" />
-            {site.welcome.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)} className="mt-4 text-base leading-7 text-slate-600 first:mt-0">
-                {paragraph}
-              </p>
-            ))}
+            <LiveAbout collegeId={institution.id} />
           </div>
           <div className="space-y-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-soft shadow-md">
@@ -171,14 +179,7 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
                 loading="lazy"
               />
             </div>
-            <ul className="grid gap-2.5 sm:grid-cols-2">
-              {site.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-2.5 rounded-xl border border-line bg-white p-3.5 text-sm leading-6 text-slate-700">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
+            <LiveHighlights collegeId={institution.id} />
           </div>
         </div>
 
@@ -186,9 +187,8 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {site.vision ? (
               <div
-                className={`rounded-2xl bg-brand-gradient p-6 text-white ${
-                  site.mission?.length ? "lg:row-span-2" : "lg:col-span-3 md:p-8"
-                }`}
+                className={`rounded-2xl bg-brand-gradient p-6 text-white ${site.mission?.length ? "lg:row-span-2" : "lg:col-span-3 md:p-8"
+                  }`}
               >
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">Vision</p>
                 <p className="mt-3 font-display text-lg font-semibold leading-relaxed">{site.vision}</p>
@@ -442,6 +442,9 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
           </ul>
         </Section>
       ) : null}
+
+      {/* Gallery */}
+      <CollegeGallery collegeId={institution.id} shortName={institution.shortName} tone={nextTone()} />
 
       {/* Documents */}
       {site.documents?.length ? (
