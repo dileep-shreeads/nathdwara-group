@@ -23,6 +23,8 @@ export type ModuleKey =
   | "students"
   | "fees"
   | "colleges"
+  | "college-content"
+  | "gallery"
   | "users"
   | "notices"
   | "settings"
@@ -49,6 +51,8 @@ export const MODULES: ModuleDef[] = [
   { key: "fees", label: "Fees & Receipts", href: "/dashboard/fees", roles: ["super_admin", "college_admin", "accounts"], group: "Academics" },
   { key: "notices", label: "Notices", href: "/dashboard/notices", roles: [...STAFF, "student"], group: "Academics" },
   { key: "colleges", label: "Colleges & Programmes", href: "/dashboard/colleges", roles: ["super_admin", "college_admin"], group: "Administration" },
+  { key: "college-content", label: "College Content & Fees", href: "/dashboard/college-content", roles: ["super_admin", "college_admin"], group: "Administration" },
+  { key: "gallery", label: "Campus Gallery", href: "/dashboard/gallery", roles: [...STAFF], group: "Administration" },
   { key: "users", label: "Staff & Roles", href: "/dashboard/users", roles: ["super_admin"], group: "Administration" },
   { key: "settings", label: "Settings", href: "/dashboard/settings", roles: [...STAFF, "student"], group: "Administration" },
 ];

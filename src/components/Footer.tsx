@@ -9,6 +9,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     links: [
       { label: "About NGI", href: "/about" },
       { label: "All Programmes", href: "/programs" },
+      { label: "Photo Gallery", href: "/gallery" },
       { label: "Facilities", href: "/facilities" },
       { label: "Campus Life", href: "/campus-life" },
       { label: "Placements", href: "/placements" },
