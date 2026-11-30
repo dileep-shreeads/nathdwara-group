@@ -73,10 +73,10 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: "Campus",
-    match: ["/campus-life", "/gallery", "/facilities", "/placements", "/committees"],
+    match: ["/campus-life", "/facilities", "/gallery", "/placements", "/committees"],
     items: [
       { label: "Campus Life", href: "/campus-life", description: "Clubs, events and student life" },
-      { label: "Photo Gallery", href: "/gallery", description: "Campus photos, events & facilities" },
+      { label: "Gallery", href: "/gallery", description: "Fest, sports and campus photos" },
       { label: "Facilities", href: "/facilities", description: "Library, hostel, mess and transport" },
       { label: "Laboratories", href: "/facilities#labs", description: "11 science, computer and activity labs" },
       { label: "Placements", href: "/placements", description: "Training & placement cell" },

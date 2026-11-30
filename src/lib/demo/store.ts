@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SEED_GALLERY } from "./gallery";
 import { createSeed, DEMO_VERSION } from "./seed";
 import type { DemoState } from "./types";
 
@@ -27,13 +28,21 @@ function read<T>(key: string): T | null {
   }
 }
 
+/** Returns false when the browser refuses the write (storage full or blocked). */
 function write(key: string, value: unknown) {
   try {
     if (value === null) window.localStorage.removeItem(key);
     else window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // Storage blocked (private mode): the demo keeps working in memory.
+    // Storage blocked (private mode) or full: the demo keeps working in memory.
+    return false;
   }
+}
+
+/** Fill in fields added after a browser first saved its demo data. */
+function migrate(saved: DemoState): DemoState {
+  return { ...saved, gallery: saved.gallery ?? SEED_GALLERY, content: saved.content ?? {} };
 }
 
 function emit() {
@@ -43,7 +52,7 @@ function emit() {
 export function getState(): DemoState {
   if (!state) {
     const saved = read<DemoState>(DATA_KEY);
-    state = saved && saved.version === DEMO_VERSION ? saved : createSeed();
+    state = saved && saved.version === DEMO_VERSION ? migrate(saved) : createSeed();
     if (!saved || saved.version !== DEMO_VERSION) write(DATA_KEY, state);
   }
   return state;
@@ -51,8 +60,9 @@ export function getState(): DemoState {
 
 export function setState(update: (draft: DemoState) => DemoState) {
   state = update(structuredClone(getState()));
-  write(DATA_KEY, state);
+  const saved = write(DATA_KEY, state);
   emit();
+  return saved;
 }
 
 export function resetDemoData() {

@@ -12,6 +12,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
       { label: "Photo Gallery", href: "/gallery" },
       { label: "Facilities", href: "/facilities" },
       { label: "Campus Life", href: "/campus-life" },
+      { label: "Gallery", href: "/gallery" },
       { label: "Placements", href: "/placements" },
       { label: "News & Events", href: "/news" },
     ],

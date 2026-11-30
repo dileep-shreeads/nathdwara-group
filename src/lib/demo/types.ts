@@ -173,6 +173,31 @@ export interface Activity {
   href?: string;
 }
 
+export type GalleryCategory = "Campus" | "Events" | "Sports" | "Academics";
+
+export interface GalleryItem {
+  id: string;
+  collegeId: string;
+  category: GalleryCategory;
+  title: string;
+  /** Free text such as "Feb 2024" */
+  date?: string;
+  src: string;
+  /** Added by staff through Website Content (stored in the browser in demo mode) */
+  uploaded?: boolean;
+  createdAt: string;
+}
+
+/** Fields a college can edit on its public page. Missing fields fall back to the official content. */
+export interface ContentOverride {
+  tagline?: string;
+  announcement?: string;
+  about?: string[];
+  highlights?: string[];
+  updatedAt?: string;
+  updatedBy?: string;
+}
+
 export interface DemoState {
   version: number;
   seededAt: string;
@@ -185,5 +210,7 @@ export interface DemoState {
   invoices: Invoice[];
   notices: Notice[];
   activity: Activity[];
+  gallery: GalleryItem[];
+  content: Record<string, ContentOverride>;
   counters: Record<string, number>;
 }
