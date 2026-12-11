@@ -17,7 +17,7 @@ import { FEATURED_COURSES } from "@/data/ngiData";
 
 export default function CourseFinder() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [levelFilter, setLevelFilter] = useState<"All" | "UG" | "PG" | "Diploma" | "Integrated">("All");
+  const [levelFilter, setLevelFilter] = useState<"All" | "UG" | "PG" | "Diploma" | "Integrated" | "Vocational">("All");
   const [streamFilter, setStreamFilter] = useState("All");
 
   const streams = [
@@ -25,9 +25,10 @@ export default function CourseFinder() {
     "Engineering",
     "Computer Applications",
     "Teacher Education",
-    "Pharmacy",
+    "Law",
+    "Ayurveda Nursing",
+    "Medical Sciences",
     "Life Sciences",
-    "Management",
     "Basic Sciences",
     "Technical Trades",
   ];
@@ -80,7 +81,7 @@ export default function CourseFinder() {
 
             {/* Level Selector */}
             <div className="md:col-span-4 flex items-center bg-[#071328]/80 p-1 rounded-xl border border-slate-700/80 overflow-x-auto">
-              {(["All", "UG", "PG", "Diploma", "Integrated"] as const).map((lvl) => (
+              {(["All", "UG", "PG", "Diploma", "Integrated", "Vocational"] as const).map((lvl) => (
                 <button
                   key={lvl}
                   onClick={() => setLevelFilter(lvl)}

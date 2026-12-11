@@ -55,9 +55,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "NIBM Fee & Seat Intake", href: "/nibm#fees", description: "Official fee and seats, 2025-26" },
       {
         label: "Academic Calendar 2026-27",
-        href: "https://www.nibmedu.com/wp-content/uploads/2026/08/Tentative-Calendar-of-session-2026-2027.pdf",
-        description: "Tentative session calendar (PDF)",
-        external: true,
+        href: "/academic-calendar",
+        description: "Session events, exams & schedules",
       },
     ],
   },

@@ -36,7 +36,7 @@ export default function InstitutionsDirectory() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Category Filter and Search Toolbar */}
-      <section className="bg-white border-b border-slate-200 sticky top-[76px] z-30 shadow-sm">
+      <section className="bg-white border-b border-slate-200 sticky top-16 md:top-20 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
             {/* Search */}

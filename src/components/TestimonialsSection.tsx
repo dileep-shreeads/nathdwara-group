@@ -3,8 +3,13 @@
 import React from "react";
 import { MessageSquareQuote, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/ngiData";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 export default function TestimonialsSection() {
+  const state = useDemoState();
+  const cms = effectiveMainCms(state?.siteCms).testimonialsSection;
+
   return (
     <section className="py-20 bg-slate-50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -12,13 +17,13 @@ export default function TestimonialsSection() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider mb-3">
             <MessageSquareQuote className="w-3.5 h-3.5 text-blue-700" />
-            <span>Alumni Voices &bull; NGI Success</span>
+            <span>{cms.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-blue-950 tracking-tight">
-            Hear from Our Successful Alumni
+            {cms.heading}
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Over 8,500+ successful graduates making their mark in leading software companies, educational institutions, government services, and core engineering industries.
+            {cms.description}
           </p>
         </div>
 

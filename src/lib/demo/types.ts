@@ -174,16 +174,23 @@ export interface Activity {
 }
 
 export type GalleryCategory = "Campus" | "Events" | "Sports" | "Academics";
+export type MediaType = "image" | "video";
 
 export interface GalleryItem {
   id: string;
   collegeId: string;
   category: GalleryCategory;
+  mediaType?: MediaType;
   title: string;
   /** Free text such as "Feb 2024" */
   date?: string;
+  /** URL, data URL, or "idb://<mediaId>" for uploaded media */
   src: string;
-  /** Added by staff through Website Content (stored in the browser in demo mode) */
+  /** Optional thumbnail URL for videos */
+  posterSrc?: string;
+  /** Optional duration badge such as "01:45" */
+  durationLabel?: string;
+  /** Added by staff through Website Content (stored in browser/IndexedDB in demo mode) */
   uploaded?: boolean;
   createdAt: string;
 }
@@ -196,6 +203,182 @@ export interface ContentOverride {
   highlights?: string[];
   updatedAt?: string;
   updatedBy?: string;
+}
+
+export interface CmsLinkItem {
+  label: string;
+  href: string;
+  description?: string;
+  external?: boolean;
+}
+
+export interface CmsNavGroup {
+  label: string;
+  match: string[];
+  items: CmsLinkItem[];
+}
+
+export interface HeaderCmsConfig {
+  brandTitle: string;
+  brandSubtitle: string;
+  logoSrc: string;
+  admissionPhone: string;
+  email: string;
+  antiRaggingHelpline: string;
+  utilityLinks: CmsLinkItem[];
+  navGroups: CmsNavGroup[];
+  directLinks: CmsLinkItem[];
+  ctaLabel: string;
+  ctaHref: string;
+  showEnquireButton: boolean;
+}
+
+export interface FooterColumnCms {
+  title: string;
+  links: CmsLinkItem[];
+}
+
+export interface FooterCmsConfig {
+  affiliationsText: string;
+  antiRaggingHelpline: string;
+  brandTitle: string;
+  brandSubtitle: string;
+  brandDescription: string;
+  address: string;
+  mapUrl: string;
+  admissionPhone: string;
+  officePhone: string;
+  email: string;
+  whatsapp: string;
+  columns: FooterColumnCms[];
+  copyrightText: string;
+  bottomLinks: CmsLinkItem[];
+}
+
+export interface HeroSlideCms {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  highlightText: string;
+  description: string;
+  primaryCta: string;
+  secondaryCta: string;
+  primaryLink: string;
+  secondaryLink: string;
+  image: string;
+  tag: string;
+}
+
+export interface MainStatCms {
+  number: string;
+  label: string;
+  description: string;
+  iconName: string;
+}
+
+export interface MainWebsiteCmsConfig {
+  heroSlides: HeroSlideCms[];
+  heroQuickStats: { value: string; label: string }[];
+  stats: MainStatCms[];
+  collegesSection: {
+    badge: string;
+    heading: string;
+    highlightHeading: string;
+    description: string;
+  };
+  pillarsSection: {
+    badge: string;
+    heading: string;
+    highlightHeading: string;
+    description: string;
+  };
+  placementsSection: {
+    badge: string;
+    heading: string;
+    description: string;
+    highestPackage: string;
+    recruitingPartners: string;
+    placementRate: string;
+    industryMous: string;
+  };
+  scholarshipsSection: {
+    badge: string;
+    heading: string;
+    description: string;
+  };
+  aboutSection: {
+    badge: string;
+    heading: string;
+    highlightHeading: string;
+    paragraphs: string[];
+    campusTag: string;
+    campusHeadline: string;
+    campusSummary: string;
+    legacyNumber: string;
+    legacyLabel: string;
+    image: string;
+  };
+  testimonialsSection: {
+    badge: string;
+    heading: string;
+    description: string;
+  };
+  ctaBand: {
+    title: string;
+    description: string;
+  };
+}
+
+export interface SiteCmsConfig {
+  header?: Partial<HeaderCmsConfig>;
+  footer?: Partial<FooterCmsConfig>;
+  main?: Partial<MainWebsiteCmsConfig>;
+  updatedAt?: string;
+  updatedBy?: string;
+}
+
+export type DocumentCategory =
+  | "Approval & Affiliation"
+  | "NOC & Statutory"
+  | "Staff & Students"
+  | "Academic & Syllabus"
+  | "Committee"
+  | "Other";
+
+export interface CollegeDocument {
+  id: string;
+  /** College ID ("nibm", "niet", "nlc", "npiti", "vdsms", "ayurved-nursing") or "ngi" for group-wide */
+  collegeId: string;
+  label: string;
+  category: DocumentCategory;
+  /** External URL or "idb://<mediaId>" for files uploaded from Dashboard */
+  href: string;
+  note?: string;
+  fileName?: string;
+  fileType?: string;
+  uploaded?: boolean;
+  createdAt: string;
+  createdBy?: string;
+}
+
+export type AcademicCalendarCategory = "Academic" | "Exam" | "Admission" | "Holiday" | "Event";
+
+export interface AcademicCalendarEvent {
+  id: string;
+  session: string;
+  /** Omit or empty for all colleges (Group-wide) */
+  collegeId?: string;
+  title: string;
+  category: AcademicCalendarCategory;
+  /** YYYY-MM-DD */
+  startDate: string;
+  /** Optional YYYY-MM-DD */
+  endDate?: string;
+  description?: string;
+  /** Optional link or uploaded document href (including idb://...) */
+  documentHref?: string;
+  createdAt: string;
+  createdBy: string;
 }
 
 export interface DemoState {
@@ -212,5 +395,8 @@ export interface DemoState {
   activity: Activity[];
   gallery: GalleryItem[];
   content: Record<string, ContentOverride>;
+  siteCms: SiteCmsConfig;
+  documents: CollegeDocument[];
+  calendarEvents: AcademicCalendarEvent[];
   counters: Record<string, number>;
 }

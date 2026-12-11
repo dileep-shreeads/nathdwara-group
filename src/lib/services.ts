@@ -12,15 +12,21 @@
 import { bump, getSessionUserId, getState, resetDemoData, setSessionUserId, setState } from "@/lib/demo/store";
 import { documentChecklist, SESSION_LABEL } from "@/lib/demo/seed";
 import { invoiceTotals } from "@/lib/demo/selectors";
-import { canManageContent } from "@/lib/demo/content";
+import { canManageContent, canManageSiteCms } from "@/lib/demo/content";
+import { deleteMediaBlob, idbMediaId, isIdbUrl } from "@/lib/demo/mediaStore";
 import type {
+  AcademicCalendarEvent,
   Application,
   ApplicationStage,
+  CollegeDocument,
   ContentOverride,
-  GalleryItem,
   DemoState,
   Enquiry,
   EnquiryStatus,
+  FooterCmsConfig,
+  GalleryItem,
+  HeaderCmsConfig,
+  MainWebsiteCmsConfig,
   Notice,
   PaymentMode,
   Role,
@@ -674,8 +680,8 @@ export async function addGalleryItem(input: Omit<GalleryItem, "id" | "createdAt"
   await latency();
   const denied = contentGuard(input.collegeId);
   if (denied) return denied;
-  if (!input.title.trim()) return fail("Add a caption for the photo.");
-  if (input.src.startsWith("data:") && input.src.length > MAX_IMAGE_BYTES * 1.37) {
+  if (!input.title.trim()) return fail("Add a title or caption.");
+  if (input.mediaType !== "video" && input.src.startsWith("data:") && input.src.length > MAX_IMAGE_BYTES * 1.37) {
     return fail("This photo is too large for demo storage. Use a smaller image.");
   }
   let item!: GalleryItem;
@@ -683,7 +689,7 @@ export async function addGalleryItem(input: Omit<GalleryItem, "id" | "createdAt"
   const saved = setState((draft) => {
     item = { ...input, title: input.title.trim(), id: `G-${bump(draft, "gallery")}`, uploaded: true, createdAt: now() };
     draft.gallery.unshift(item);
-    log(draft, by, `Added photo "${item.title}" to the gallery`, "/gallery");
+    log(draft, by, `Added ${item.mediaType === "video" ? "video" : "photo"} "${item.title}" to the gallery`, "/gallery");
     return draft;
   });
   if (!saved) {
@@ -691,7 +697,7 @@ export async function addGalleryItem(input: Omit<GalleryItem, "id" | "createdAt"
       draft.gallery = draft.gallery.filter((g) => g.id !== item.id);
       return draft;
     });
-    return fail("Browser storage is full. Delete some uploaded photos and try again.");
+    return fail("Browser storage is full. Delete some uploaded media and try again.");
   }
   return { ok: true, data: item };
 }
@@ -699,10 +705,10 @@ export async function addGalleryItem(input: Omit<GalleryItem, "id" | "createdAt"
 export async function updateGalleryItem(id: string, patch: Pick<GalleryItem, "title" | "category" | "date">): Promise<Result> {
   await latency();
   const item = getState().gallery.find((g) => g.id === id);
-  if (!item) return fail("Photo not found.");
+  if (!item) return fail("Media item not found.");
   const denied = contentGuard(item.collegeId);
   if (denied) return denied;
-  if (!patch.title.trim()) return fail("Add a caption for the photo.");
+  if (!patch.title.trim()) return fail("Add a title or caption.");
   setState((draft) => {
     Object.assign(draft.gallery.find((g) => g.id === id)!, { ...patch, title: patch.title.trim() });
     return draft;
@@ -713,11 +719,235 @@ export async function updateGalleryItem(id: string, patch: Pick<GalleryItem, "ti
 export async function deleteGalleryItem(id: string): Promise<Result> {
   await latency();
   const item = getState().gallery.find((g) => g.id === id);
-  if (!item) return fail("Photo not found.");
+  if (!item) return fail("Media item not found.");
   const denied = contentGuard(item.collegeId);
   if (denied) return denied;
+  if (isIdbUrl(item.src)) {
+    await deleteMediaBlob(idbMediaId(item.src));
+  }
   setState((draft) => {
     draft.gallery = draft.gallery.filter((g) => g.id !== id);
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+// ============================================================ SITE CMS (HEADER, FOOTER, MAIN CONTENT)
+
+function siteCmsGuard(): Result<never> | null {
+  if (!canManageSiteCms(currentUser())) return fail("Only the Super Admin can edit the main website, header or footer.");
+  return null;
+}
+
+export async function saveHeaderCms(header: HeaderCmsConfig): Promise<Result> {
+  await latency();
+  const denied = siteCmsGuard();
+  if (denied) return denied;
+  if (!header.brandTitle.trim()) return fail("Site brand title can't be empty.");
+  const by = actorName();
+  setState((draft) => {
+    draft.siteCms = {
+      ...draft.siteCms,
+      header,
+      updatedAt: now(),
+      updatedBy: by,
+    };
+    log(draft, by, "Updated website header configuration", "/");
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+export async function saveFooterCms(footer: FooterCmsConfig): Promise<Result> {
+  await latency();
+  const denied = siteCmsGuard();
+  if (denied) return denied;
+  if (!footer.brandTitle.trim() || !footer.address.trim()) return fail("Brand title and address are required.");
+  const by = actorName();
+  setState((draft) => {
+    draft.siteCms = {
+      ...draft.siteCms,
+      footer,
+      updatedAt: now(),
+      updatedBy: by,
+    };
+    log(draft, by, "Updated website footer configuration", "/");
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+export async function saveMainCms(main: MainWebsiteCmsConfig): Promise<Result> {
+  await latency();
+  const denied = siteCmsGuard();
+  if (denied) return denied;
+  if (main.heroSlides.length === 0) return fail("Keep at least one hero slide.");
+  const by = actorName();
+  setState((draft) => {
+    draft.siteCms = {
+      ...draft.siteCms,
+      main,
+      updatedAt: now(),
+      updatedBy: by,
+    };
+    log(draft, by, "Updated main website content", "/");
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+export async function resetSiteCms(section: "header" | "footer" | "main"): Promise<Result> {
+  await latency();
+  const denied = siteCmsGuard();
+  if (denied) return denied;
+  const by = actorName();
+  setState((draft) => {
+    const next = { ...draft.siteCms };
+    delete next[section];
+    next.updatedAt = now();
+    next.updatedBy = by;
+    draft.siteCms = next;
+    log(draft, by, `Restored official ${section} content`, "/");
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+// ============================================================ DOCUMENTS (DISCLOSURES & COLLEGES)
+
+export async function saveDocument(
+  input: Omit<CollegeDocument, "id" | "createdAt" | "createdBy"> & { id?: string },
+): Promise<Result<CollegeDocument>> {
+  await latency();
+  const denied = contentGuard(input.collegeId);
+  if (denied) return denied;
+  if (!input.label.trim()) return fail("Enter a document title.");
+  if (!input.href.trim()) return fail("Upload a file or enter a document URL.");
+
+  const by = actorName();
+  let savedDoc!: CollegeDocument;
+
+  if (input.id) {
+    const existing = getState().documents.find((d) => d.id === input.id);
+    if (!existing) return fail("Document not found.");
+    if (isIdbUrl(existing.href) && existing.href !== input.href) {
+      await deleteMediaBlob(idbMediaId(existing.href));
+    }
+    setState((draft) => {
+      const target = draft.documents.find((d) => d.id === input.id)!;
+      Object.assign(target, {
+        ...input,
+        label: input.label.trim(),
+        href: input.href.trim(),
+      });
+      savedDoc = target;
+      log(draft, by, `Updated document "${target.label}"`, `/disclosures#docs-${target.collegeId}`);
+      return draft;
+    });
+  } else {
+    setState((draft) => {
+      savedDoc = {
+        ...input,
+        id: `DOC-${bump(draft, "document")}`,
+        label: input.label.trim(),
+        href: input.href.trim(),
+        createdAt: now(),
+        createdBy: by,
+      };
+      draft.documents.unshift(savedDoc);
+      log(draft, by, `Published document "${savedDoc.label}"`, `/disclosures#docs-${savedDoc.collegeId}`);
+      return draft;
+    });
+  }
+  return { ok: true, data: savedDoc };
+}
+
+export async function deleteDocument(id: string): Promise<Result> {
+  await latency();
+  const doc = getState().documents.find((d) => d.id === id);
+  if (!doc) return fail("Document not found.");
+  const denied = contentGuard(doc.collegeId);
+  if (denied) return denied;
+  if (isIdbUrl(doc.href)) {
+    await deleteMediaBlob(idbMediaId(doc.href));
+  }
+  const by = actorName();
+  setState((draft) => {
+    draft.documents = draft.documents.filter((d) => d.id !== id);
+    log(draft, by, `Removed document "${doc.label}"`, `/disclosures#docs-${doc.collegeId}`);
+    return draft;
+  });
+  return { ok: true, data: undefined };
+}
+
+// ============================================================ ACADEMIC CALENDAR
+
+export async function saveCalendarEvent(
+  input: Omit<AcademicCalendarEvent, "id" | "createdAt" | "createdBy"> & { id?: string },
+): Promise<Result<AcademicCalendarEvent>> {
+  await latency();
+  const user = currentUser();
+  if (!user || (user.role !== "super_admin" && user.role !== "college_admin")) {
+    return fail("Only administrators can manage the academic calendar.");
+  }
+  if (user.role === "college_admin" && input.collegeId !== user.collegeId) {
+    return fail("You can only manage calendar entries for your own college.");
+  }
+  if (!input.title.trim()) return fail("Enter an event or milestone title.");
+  if (!input.startDate) return fail("Choose a start date.");
+  if (input.endDate && input.endDate < input.startDate) {
+    return fail("End date cannot be earlier than the start date.");
+  }
+
+  const by = actorName();
+  let savedEvent!: AcademicCalendarEvent;
+  if (input.id) {
+    const existing = getState().calendarEvents.find((ev) => ev.id === input.id);
+    if (!existing) return fail("Calendar item not found.");
+    if (user.role === "college_admin" && existing.collegeId !== user.collegeId) {
+      return fail("You can only edit calendar items for your own college.");
+    }
+    setState((draft) => {
+      const target = draft.calendarEvents.find((ev) => ev.id === input.id)!;
+      Object.assign(target, {
+        ...input,
+        title: input.title.trim(),
+        collegeId: input.collegeId || undefined,
+      });
+      savedEvent = target;
+      log(draft, by, `Updated academic calendar: ${target.title}`, "/dashboard/calendar");
+      return draft;
+    });
+  } else {
+    setState((draft) => {
+      savedEvent = {
+        ...input,
+        id: `CAL-${bump(draft, "calendar")}`,
+        title: input.title.trim(),
+        collegeId: input.collegeId || undefined,
+        createdAt: now(),
+        createdBy: by,
+      };
+      draft.calendarEvents.push(savedEvent);
+      log(draft, by, `Added academic calendar event: ${savedEvent.title}`, "/academic-calendar");
+      return draft;
+    });
+  }
+  return { ok: true, data: savedEvent };
+}
+
+export async function deleteCalendarEvent(id: string): Promise<Result> {
+  await latency();
+  const user = currentUser();
+  const existing = getState().calendarEvents.find((ev) => ev.id === id);
+  if (!existing) return fail("Calendar item not found.");
+  if (!user || (user.role !== "super_admin" && !(user.role === "college_admin" && existing.collegeId === user.collegeId))) {
+    return fail("You can only remove calendar items for your own college.");
+  }
+  const by = actorName();
+  setState((draft) => {
+    draft.calendarEvents = draft.calendarEvents.filter((ev) => ev.id !== id);
+    log(draft, by, `Deleted academic calendar event: ${existing.title}`, "/dashboard/calendar");
     return draft;
   });
   return { ok: true, data: undefined };

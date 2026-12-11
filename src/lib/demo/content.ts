@@ -22,5 +22,10 @@ export function effectiveContent(collegeId: string, override?: ContentOverride):
 export function canManageContent(user: User | undefined, collegeId: string) {
   if (!user) return false;
   if (user.role === "super_admin") return true;
+  if (collegeId === "ngi" || !collegeId) return false;
   return user.role === "college_admin" && user.collegeId === collegeId;
+}
+
+export function canManageSiteCms(user: User | undefined) {
+  return user?.role === "super_admin";
 }

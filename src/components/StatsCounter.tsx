@@ -9,9 +9,12 @@ import {
   Briefcase,
   Trees,
 } from "lucide-react";
-import { NGI_STATS } from "@/data/ngiData";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 export default function StatsCounter() {
+  const state = useDemoState();
+  const stats = effectiveMainCms(state?.siteCms).stats;
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case "Award":
@@ -35,7 +38,7 @@ export default function StatsCounter() {
     <section className="relative z-20 mx-auto max-w-7xl px-4 -mt-8 sm:-mt-10 mb-8 sm:px-6 lg:px-8">
       <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 lg:p-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-6 lg:divide-x lg:divide-slate-100">
-          {NGI_STATS.map((stat, idx) => (
+          {stats.map((stat, idx) => (
             <div
               key={idx}
               className="flex flex-col items-center text-center p-3 sm:p-3 rounded-2xl bg-slate-50/70 sm:bg-transparent border border-slate-100 sm:border-0 group transition-all duration-200 hover:-translate-y-1"

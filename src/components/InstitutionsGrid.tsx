@@ -15,6 +15,8 @@ import {
   NGI_INSTITUTIONS,
   type Institution,
 } from "@/data/ngiData";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 type CategoryFilter = Institution["category"] | "all";
 
@@ -23,6 +25,8 @@ const categories = Array.from(
 );
 
 export default function InstitutionsGrid() {
+  const state = useDemoState();
+  const section = effectiveMainCms(state?.siteCms).collegesSection;
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const filteredInstitutions = NGI_INSTITUTIONS.filter(
     (institution) =>
@@ -43,13 +47,16 @@ export default function InstitutionsGrid() {
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
           <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-blue-100/80 border border-blue-200/60 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1B3D]">
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            <span>Academic Wings • Nathdwara Campus</span>
+            <span>{section.badge}</span>
           </div>
           <h2 className="text-3xl font-black tracking-tight text-[#0B1B3D] sm:text-4xl lg:text-5xl">
-            Six Constituent Colleges. <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-500">One Standard of Excellence.</span>
+            {section.heading}{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-500">
+              {section.highlightHeading}
+            </span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-            From Engineering and Computer Applications to Law, Pharmacy, Ayurveda Nursing, and Skill Development, each college delivers rigorous academics, dedicated laboratories, and university affiliations.
+            {section.description}
           </p>
 
           {/* Filter Pills */}

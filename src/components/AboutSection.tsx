@@ -9,6 +9,8 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 const HIGHLIGHTS = [
   {
@@ -42,6 +44,9 @@ const HIGHLIGHTS = [
 ];
 
 export default function AboutSection() {
+  const state = useDemoState();
+  const cms = effectiveMainCms(state?.siteCms).aboutSection;
+
   return (
     <section
       id="about-section"
@@ -52,32 +57,32 @@ export default function AboutSection() {
           {/* Left Column: Campus Image Showcase & Stat Pill */}
           <div className="lg:col-span-5 relative min-h-[400px] lg:min-h-full rounded-3xl overflow-hidden border border-slate-200/90 shadow-2xl bg-[#0B1B3D]">
             <img
-              src="/institutions/niet-card.jpg"
+              src={cms.image || "/institutions/niet-card.jpg"}
               alt="Nathdwara Group of Institutions Campus"
               className="absolute inset-0 h-full w-full object-cover object-center brightness-90 transition-transform duration-700 hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/95 via-[#0B1B3D]/30 to-transparent" />
             
             {/* Top Badge */}
-            <div className="absolute top-5 left-5 rounded-xl bg-white-md px-3.5 py-2 shadow-lg border border-white/60">
+            <div className="absolute top-5 left-5 rounded-xl bg-white/95 backdrop-blur-md px-3.5 py-2 shadow-lg border border-white/60">
               <span className="text-2xl font-black text-[#0B1B3D] leading-none block">
-                16+
+                {cms.legacyNumber}
               </span>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 mt-0.5 block">
-                Years of Legacy
+                {cms.legacyLabel}
               </span>
             </div>
 
             {/* Bottom Caption Card */}
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
               <span className="inline-flex rounded-md bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#071328]">
-                Nathdwara · Rajasthan
+                {cms.campusTag}
               </span>
               <h3 className="mt-3 text-xl sm:text-2xl font-black leading-snug">
-                One Campus. Six Colleges. Endless Possibilities.
+                {cms.campusHeadline}
               </h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-200">
-                A 30-acre academic township in Upali Oden, Nathdwara (near Udaipur), offering modern engineering, sciences, law, pharmacy, and management.
+                {cms.campusSummary}
               </p>
             </div>
           </div>
@@ -86,20 +91,24 @@ export default function AboutSection() {
           <div className="lg:col-span-7 flex flex-col justify-center">
             <div className="inline-flex w-fit items-center gap-2 rounded-full bg-blue-100/80 border border-blue-200/60 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1B3D]">
               <Compass className="h-3.5 w-3.5 text-amber-500" />
-              <span>ABOUT NATHDWARA GROUP OF INSTITUTIONS</span>
+              <span>{cms.badge}</span>
             </div>
             
             <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#0B1B3D] sm:text-4xl lg:text-5xl">
-              Rooted in Mewar’s Heritage, <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-500">Committed to Future Excellence.</span>
+              {cms.heading}{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-500">
+                {cms.highlightHeading}
+              </span>
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
-              Established in 2010 under the visionary aegis of the governing trust, Nathdwara Group of Institutions (NGI) has evolved into one of southern Rajasthan&apos;s most respected educational clusters. Situated in Upali Oden, Nathdwara, the group hosts six constituent colleges imparting education to over 2,500 active students.
-            </p>
-
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              With degrees awarded by RTU Kota and MLSU Udaipur, curriculum aligned with the National Education Policy (NEP 2020), and approvals from apex regulatory bodies (AICTE, BCI, NCTE, NCVT), students gain nationally recognized qualifications coupled with extensive laboratory practice and corporate exposure.
-            </p>
+            {cms.paragraphs.map((paragraph, idx) => (
+              <p
+                key={idx}
+                className={idx === 0 ? "mt-4 text-sm sm:text-base leading-relaxed text-slate-600" : "mt-3 text-sm leading-relaxed text-slate-600"}
+              >
+                {paragraph}
+              </p>
+            ))}
 
             {/* Highlights Grid */}
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">

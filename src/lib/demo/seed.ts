@@ -1,3 +1,4 @@
+import { SEED_CALENDAR_EVENTS, SEED_DOCUMENTS } from "./cms";
 import { SEED_GALLERY } from "./gallery";
 import type {
   Activity,
@@ -443,6 +444,9 @@ export function createSeed(now = Date.now()): DemoState {
     activity,
     gallery: SEED_GALLERY,
     content: {},
-    counters: { enquiry: 1001 + 72, application: 100, receipt: receiptSeq, student: 1000, invoice: invoices.length, notice: 7, activity: 100, user: 8 },
+    siteCms: {},
+    documents: SEED_DOCUMENTS,
+    calendarEvents: SEED_CALENDAR_EVENTS,
+    counters: { enquiry: 1001 + 72, application: 100, receipt: receiptSeq, student: 1000, invoice: invoices.length, notice: 7, activity: 100, user: 8, document: 100, calendar: 20, gallery: 20 },
   };
 }

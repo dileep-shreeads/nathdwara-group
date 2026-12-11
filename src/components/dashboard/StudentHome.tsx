@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, CircleAlert, IndianRupee, Megaphone } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, CircleAlert, IndianRupee, Megaphone } from "lucide-react";
 import { useDashboard } from "./DashboardShell";
 import { Badge, Card, EmptyState, KeyValue, PageHeader, StatTile } from "./ui";
 import { formatDate, greetingName, inr, invoiceTotals, lookups } from "@/lib/demo/selectors";
@@ -71,6 +71,10 @@ export default function StudentHome() {
     .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 4);
   const pendingDocs = application?.documents.filter((d) => d.required && !d.verified) ?? [];
+  const upcomingCalendar = [...state.calendarEvents]
+    .filter((ev) => !ev.collegeId || ev.collegeId === collegeId)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .slice(0, 4);
 
   return (
     <>
@@ -144,6 +148,28 @@ export default function StudentHome() {
           </ul>
         </Card>
       </div>
+
+      <Card
+        title="Academic calendar"
+        padded={false}
+        className="mt-6"
+        actions={<Link href="/dashboard/calendar" className="text-xs font-semibold text-primary hover:text-accent-dark">Full calendar →</Link>}
+      >
+        <ul className="divide-y divide-line">
+          {upcomingCalendar.map((ev) => (
+            <li key={ev.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+              <div className="flex items-center gap-2.5">
+                <CalendarDays className="h-4 w-4 shrink-0 text-accent-dark" />
+                <div>
+                  <p className="text-sm font-semibold text-primary">{ev.title}</p>
+                  <p className="text-xs text-slate-500">{formatDate(ev.startDate)}{ev.endDate ? ` – ${formatDate(ev.endDate)}` : ""}</p>
+                </div>
+              </div>
+              <Badge tone="slate">{ev.category}</Badge>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       {student ? (
         <Card title="My profile" className="mt-6">

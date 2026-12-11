@@ -11,8 +11,13 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { PLACEMENT_PARTNERS } from "@/data/ngiData";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 export default function PlacementsSection() {
+  const state = useDemoState();
+  const cms = effectiveMainCms(state?.siteCms).placementsSection;
+
   return (
     <section id="placements" className="py-20 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,13 +25,13 @@ export default function PlacementsSection() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider mb-3">
             <Briefcase className="w-3.5 h-3.5 text-blue-700" />
-            <span>Training &amp; Placement Cell &bull; NGI</span>
+            <span>{cms.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-blue-950 tracking-tight">
-            Industry Placements &amp; Corporate Success
+            {cms.heading}
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            The active Training &amp; Placement Cell at Nathdwara Group of Institutions conducts extensive pre-placement training, technical grooming, and campus recruitment drives.
+            {cms.description}
           </p>
         </div>
 
@@ -36,7 +41,7 @@ export default function PlacementsSection() {
             <div className="w-12 h-12 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center mx-auto mb-3">
               <TrendingUp className="w-6 h-6" />
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-blue-950">₹14.5 LPA</div>
+            <div className="text-3xl sm:text-4xl font-black text-blue-950">{cms.highestPackage}</div>
             <div className="text-xs font-bold text-slate-700 uppercase mt-1">Highest Package</div>
             <div className="text-[11px] text-slate-500 mt-1">Tech &amp; Core Industries</div>
           </div>
@@ -45,7 +50,7 @@ export default function PlacementsSection() {
             <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mx-auto mb-3">
               <Building className="w-6 h-6" />
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-blue-950">120+</div>
+            <div className="text-3xl sm:text-4xl font-black text-blue-950">{cms.recruitingPartners}</div>
             <div className="text-xs font-bold text-slate-700 uppercase mt-1">Recruiting Partners</div>
             <div className="text-[11px] text-slate-500 mt-1">MNCs &amp; Industrial Giants</div>
           </div>
@@ -54,7 +59,7 @@ export default function PlacementsSection() {
             <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-3">
               <Award className="w-6 h-6" />
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-blue-950">88.4%</div>
+            <div className="text-3xl sm:text-4xl font-black text-blue-950">{cms.placementRate}</div>
             <div className="text-xs font-bold text-slate-700 uppercase mt-1">Placement Rate</div>
             <div className="text-[11px] text-slate-500 mt-1">Registered &amp; Eligible Candidates</div>
           </div>
@@ -63,7 +68,7 @@ export default function PlacementsSection() {
             <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-3">
               <Globe className="w-6 h-6" />
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-blue-950">30+ MoUs</div>
+            <div className="text-3xl sm:text-4xl font-black text-blue-950">{cms.industryMous}</div>
             <div className="text-xs font-bold text-slate-700 uppercase mt-1">Industry Alliances</div>
             <div className="text-[11px] text-slate-500 mt-1">Internships &amp; Practical Training</div>
           </div>

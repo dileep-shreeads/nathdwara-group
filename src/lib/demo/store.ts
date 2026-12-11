@@ -1,7 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SEED_CALENDAR_EVENTS, SEED_DOCUMENTS } from "./cms";
 import { SEED_GALLERY } from "./gallery";
+import { clearAllMediaBlobs } from "./mediaStore";
 import { createSeed, DEMO_VERSION } from "./seed";
 import type { DemoState } from "./types";
 
@@ -42,7 +44,14 @@ function write(key: string, value: unknown) {
 
 /** Fill in fields added after a browser first saved its demo data. */
 function migrate(saved: DemoState): DemoState {
-  return { ...saved, gallery: saved.gallery ?? SEED_GALLERY, content: saved.content ?? {} };
+  return {
+    ...saved,
+    gallery: saved.gallery ?? SEED_GALLERY,
+    content: saved.content ?? {},
+    siteCms: saved.siteCms ?? {},
+    documents: saved.documents ?? SEED_DOCUMENTS,
+    calendarEvents: saved.calendarEvents ?? SEED_CALENDAR_EVENTS,
+  };
 }
 
 function emit() {
@@ -66,6 +75,7 @@ export function setState(update: (draft: DemoState) => DemoState) {
 }
 
 export function resetDemoData() {
+  void clearAllMediaBlobs();
   state = createSeed();
   write(DATA_KEY, state);
   emit();

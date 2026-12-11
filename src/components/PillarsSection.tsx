@@ -2,6 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 import {
   CheckCircle2,
   Cpu,
@@ -76,6 +78,9 @@ const PILLARS = [
 ];
 
 export default function PillarsSection() {
+  const state = useDemoState();
+  const section = effectiveMainCms(state?.siteCms).pillarsSection;
+
   return (
     <section className="bg-white py-16 sm:py-24 border-b border-slate-200 relative overflow-hidden">
       {/* Decorative background glow */}
@@ -87,13 +92,16 @@ export default function PillarsSection() {
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-18">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3.5 border border-amber-500/20">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>THE NGI ADVANTAGE</span>
+            <span>{section.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight">
-            Built Different, <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-500">On Purpose.</span>
+            {section.heading}{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-500">
+              {section.highlightHeading}
+            </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Why thousands of aspiring engineers, scientists, lawyers, healthcare professionals, and entrepreneurs from across Rajasthan and northwest India choose Nathdwara Group of Institutions.
+            {section.description}
           </p>
         </div>
 

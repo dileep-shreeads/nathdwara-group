@@ -4,8 +4,8 @@ import PageHero from "@/components/PageHero";
 import { CtaBand, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Gallery | Nathdwara Group of Institutions",
-  description: "Photos of campus life, events, sports and academics across the colleges of the Nathdwara Group of Institutions.",
+  title: "Gallery & Videos | Nathdwara Group of Institutions",
+  description: "Photos and videos of campus life, events, sports and academics across the colleges of the Nathdwara Group of Institutions.",
 };
 
 export default function GalleryPage() {
@@ -13,10 +13,10 @@ export default function GalleryPage() {
     <>
       <PageHero
         eyebrow="Campus life"
-        title="Gallery"
-        description="Annual fest, sports week, classrooms and campus — moments from across the NGI colleges at Upali Odan, Nathdwara."
+        title="Gallery & videos"
+        description="Annual fest, sports week, classrooms, campus photos and event videos — moments from across the NGI colleges at Upali Odan, Nathdwara."
         image="/gallery/nibm-fest-07.jpg"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Campus", href: "/campus-life" }, { label: "Gallery" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Campus", href: "/campus-life" }, { label: "Gallery & Videos" }]}
       />
       <Section>
         <GalleryBrowser />

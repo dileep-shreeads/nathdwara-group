@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { submitWebsiteEnquiry } from "@/lib/services";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -15,90 +17,12 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-interface HeroSlide {
-  id: number;
-  eyebrow: string;
-  badgeIcon: React.ReactNode;
-  heading: string;
-  highlightText: string;
-  description: string;
-  primaryCta: string;
-  secondaryCta: string;
-  primaryLink: string;
-  secondaryLink: string;
-  bgGradient: string;
-  image: string;
-  tag: string;
-}
-
-const SLIDES: HeroSlide[] = [
-  {
-    id: 1,
-    eyebrow: "WHERE EDUCATION MEETS INNOVATION",
-    badgeIcon: <Award className="w-4 h-4 text-amber-400" />,
-    heading: "Ancient Wisdom. Modern Technical Ingenuity.",
-    highlightText: "One Campus.",
-    description:
-      "A 30-acre academic destination in Upali Oden, Nathdwara near Udaipur. Home to 6 premier constituent colleges offering 45+ AICTE, BCI, NCTE approved programs affiliated with RTU Kota and MLSU Udaipur.",
-    primaryCta: "Explore Programmes",
-    secondaryCta: "Constituent Colleges",
-    primaryLink: "/programs",
-    secondaryLink: "#colleges",
-    bgGradient: "from-[#081329]/95 via-[#0b1b3d]/90 to-[#102a5c]/85",
-    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1800&q=80",
-    tag: "Estd. 2010 • 16+ Years Legacy",
-  },
-  {
-    id: 2,
-    eyebrow: "RTU KOTA & AICTE APPROVED ENGINEERING",
-    badgeIcon: <Sparkles className="w-4 h-4 text-amber-400" />,
-    heading: "Nathdwara Institute of Engineering & Technology",
-    highlightText: "(NIET)",
-    description:
-      "Industry-focused B.Tech in Computer Science, Civil, Mechanical, and Electrical Engineering with modern computing labs, IoT and robotics workstations, and active corporate recruitment.",
-    primaryCta: "Engineering Degrees",
-    secondaryCta: "Advanced Labs",
-    primaryLink: "/programs",
-    secondaryLink: "/niet",
-    bgGradient: "from-[#061024]/95 via-[#0b1f44]/90 to-[#0e2a5e]/85",
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=80",
-    tag: "High Corporate Employability",
-  },
-  {
-    id: 3,
-    eyebrow: "MLSU UDAIPUR AFFILIATED • NIBM",
-    badgeIcon: <BookOpen className="w-4 h-4 text-amber-400" />,
-    heading: "Biotechnology, Computer Applications &",
-    highlightText: "Science Programs",
-    description:
-      "Offering BCA, B.Sc. (Biotechnology, PCM, CBZ), BBA, and M.Sc. degrees at NIBM with 11+ dedicated molecular biology laboratories, CBCS curriculum, and 500+ computer workstations.",
-    primaryCta: "BCA & Science Programmes",
-    secondaryCta: "NIBM Profile",
-    primaryLink: "/programs",
-    secondaryLink: "/nibm",
-    bgGradient: "from-[#07152b]/95 via-[#0b2447]/90 to-[#0d3468]/85",
-    image: "/institutions/nibm-card.jpg",
-    tag: "11+ Dedicated Labs & Smart Classes",
-  },
-  {
-    id: 4,
-    eyebrow: "CAREER PLACEMENTS & CORPORATE LINKAGES",
-    badgeIcon: <TrendingUp className="w-4 h-4 text-amber-400" />,
-    heading: "88.4% Placement Rate with Leading",
-    highlightText: "National Recruiters",
-    description:
-      "Highest package ₹14.5 LPA. Regular on-campus drives with Wonder Cement, Secure Meters, TCS, Ambuja, Pyrotech, and top MNCs across Rajasthan and NCR.",
-    primaryCta: "Admissions Open 2026",
-    secondaryCta: "Placement Highlights",
-    primaryLink: "/admissions",
-    secondaryLink: "#placements",
-    bgGradient: "from-[#081329]/95 via-[#0f2347]/90 to-[#0b1b3d]/85",
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=80",
-    tag: "₹14.5 LPA Highest Package",
-  },
-];
-
 export default function HeroSlider() {
+  const state = useDemoState();
+  const mainCms = effectiveMainCms(state?.siteCms);
+  const slides = mainCms.heroSlides;
+  const quickStats = mainCms.heroQuickStats;
+
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -112,17 +36,17 @@ export default function HeroSlider() {
   // Auto advance slides
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   const handlePrev = () => {
-    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const handleNext = () => {
-    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
 
   const handleSubmitEnquiry = async (e: React.FormEvent) => {
@@ -139,7 +63,22 @@ export default function HeroSlider() {
     setIsSubmitted(true);
   };
 
-  const slide = SLIDES[currentSlide];
+  const safeIndex = currentSlide % slides.length;
+  const slide = slides[safeIndex];
+  const slideBadgeIcons = [
+    <Award key="a" className="w-4 h-4 text-amber-400" />,
+    <Sparkles key="s" className="w-4 h-4 text-amber-400" />,
+    <BookOpen key="b" className="w-4 h-4 text-amber-400" />,
+    <TrendingUp key="t" className="w-4 h-4 text-amber-400" />,
+  ];
+  const bgGradients = [
+    "from-[#081329]/95 via-[#0b1b3d]/90 to-[#102a5c]/85",
+    "from-[#061024]/95 via-[#0b1f44]/90 to-[#0e2a5e]/85",
+    "from-[#07152b]/95 via-[#0b2447]/90 to-[#0d3468]/85",
+    "from-[#081329]/95 via-[#0f2347]/90 to-[#0b1b3d]/85",
+  ];
+  const badgeIcon = slideBadgeIcons[safeIndex % slideBadgeIcons.length];
+  const bgGradient = bgGradients[safeIndex % bgGradients.length];
 
   return (
     <div className="relative bg-[#071328] text-white overflow-hidden min-h-[640px] lg:min-h-[720px] flex items-center">
@@ -150,7 +89,7 @@ export default function HeroSlider() {
       />
 
       {/* Dark Navy / Indigo Gradient Overlay */}
-      <div className={`absolute inset-0 bg-gradient-to-r ${slide.bgGradient} backdrop-blur-[1px]`} />
+      <div className={`absolute inset-0 bg-gradient-to-r ${bgGradient} backdrop-blur-[1px]`} />
 
       {/* Subtle Pattern Grid Overlay */}
       <div
@@ -169,7 +108,7 @@ export default function HeroSlider() {
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/10 border border-amber-400/30 backdrop-blur-md shadow-sm">
-              {slide.badgeIcon}
+              {badgeIcon}
               <span className="text-[11px] sm:text-sm font-bold tracking-wider uppercase text-amber-300">
                 {slide.eyebrow}
               </span>
@@ -207,22 +146,12 @@ export default function HeroSlider() {
 
             {/* Quick Stats Strip (KNU Key Facts) */}
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 pt-5 sm:pt-6 border-t border-white/15 max-w-xl">
-              <div>
-                <div className="text-xl sm:text-3xl font-black text-amber-400">16+</div>
-                <div className="text-[10px] sm:text-xs text-slate-300 font-medium">Years Academic Legacy</div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-3xl font-black text-amber-400">6</div>
-                <div className="text-[10px] sm:text-xs text-slate-300 font-medium">Constituent Colleges</div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-3xl font-black text-amber-400">45+</div>
-                <div className="text-[10px] sm:text-xs text-slate-300 font-medium">Approved Programmes</div>
-              </div>
-              <div className="hidden sm:block">
-                <div className="text-xl sm:text-3xl font-black text-amber-400">30+</div>
-                <div className="text-[10px] sm:text-xs text-slate-300 font-medium">Acres Green Campus</div>
-              </div>
+              {quickStats.map((stat, idx) => (
+                <div key={`${stat.label}-${idx}`} className={idx >= 3 ? "hidden sm:block" : ""}>
+                  <div className="text-xl sm:text-3xl font-black text-amber-400">{stat.value}</div>
+                  <div className="text-[10px] sm:text-xs text-slate-300 font-medium">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -361,13 +290,13 @@ export default function HeroSlider() {
         {/* Slide Indicators and Navigation Controls */}
         <div className="flex items-center justify-between pt-10 border-t border-white/10 mt-8">
           <div className="flex items-center gap-2">
-            {SLIDES.map((s, idx) => (
+            {slides.map((s, idx) => (
               <button
                 key={s.id}
                 onClick={() => setCurrentSlide(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all duration-300 rounded-full ${
-                  currentSlide === idx
+                  safeIndex === idx
                     ? "w-8 h-2.5 bg-amber-400"
                     : "w-2.5 h-2.5 bg-white/30 hover:bg-white/60"
                 }`}

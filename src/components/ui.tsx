@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { SITE_CONTACT, telHref } from "@/data/siteConfig";
+import { telHref } from "@/data/siteConfig";
+import { effectiveFooterCms, effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 export function Section({
   id,
@@ -51,19 +55,25 @@ export function SectionHeading({
 }
 
 export function CtaBand({
-  title = "Admissions for 2026-27 are open.",
-  description = "Talk to our admission desk for eligibility, seats and scholarships across all six colleges.",
+  title,
+  description,
 }: {
   title?: string;
   description?: string;
 }) {
+  const state = useDemoState();
+  const cms = effectiveMainCms(state?.siteCms);
+  const footer = effectiveFooterCms(state?.siteCms);
+  const displayTitle = title ?? cms.ctaBand.title;
+  const displayDescription = description ?? cms.ctaBand.description;
+
   return (
     <section className="relative isolate overflow-hidden bg-brand-gradient text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-[0.06]" />
       <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center md:py-14 lg:px-8">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">{title}</h2>
-          <p className="mt-2 max-w-2xl text-sm text-white/75 md:text-base">{description}</p>
+          <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">{displayTitle}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-white/75 md:text-base">{displayDescription}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
@@ -73,10 +83,10 @@ export function CtaBand({
             Apply now <ArrowRight className="h-4 w-4" />
           </Link>
           <a
-            href={telHref(SITE_CONTACT.admissionPhone)}
+            href={telHref(footer.admissionPhone)}
             className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
-            <Phone className="h-4 w-4" /> {SITE_CONTACT.admissionPhone}
+            <Phone className="h-4 w-4" /> {footer.admissionPhone}
           </a>
         </div>
       </div>

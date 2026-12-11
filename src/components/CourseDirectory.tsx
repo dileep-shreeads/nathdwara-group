@@ -27,9 +27,7 @@ const STREAMS = [
   "Law",
   "Ayurveda Nursing",
   "Medical Sciences",
-  "Pharmacy",
   "Life Sciences",
-  "Management",
   "Teacher Education",
   "Basic Sciences",
   "Technical Trades",
@@ -48,7 +46,7 @@ const PROGRAM_FAQS = [
   },
   {
     q: "Are the law degrees approved by the Bar Council of India (BCI)?",
-    a: "Yes. Nathdwara Law College (NLC) programs are recognized by the Bar Council of India (BCI) and affiliated with Mohanlal Sukhadia University (MLSU), Udaipur.",
+    a: "Yes. Nathdwara Law College (NLC) programs are recognized by the Bar Council of India (BCI) and affiliated with Dr. Bhimrao Ambedkar Law University, Jaipur.",
   },
   {
     q: "How does the 4-Year Integrated B.Sc.-B.Ed. / BA-B.Ed. save a year?",
@@ -92,7 +90,7 @@ export default function CourseDirectory() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Search and Filters Strip */}
-      <section className="bg-white border-b border-slate-200 sticky top-[76px] z-30 shadow-sm">
+      <section className="bg-white border-b border-slate-200 sticky top-16 md:top-20 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
             {/* Search Input */}

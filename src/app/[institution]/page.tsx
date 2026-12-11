@@ -7,7 +7,6 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
-  FileText,
   FlaskConical,
   IndianRupee,
   Landmark,
@@ -17,7 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import { CollegeGallery, LiveAbout, LiveAnnouncement, LiveHighlights, LiveTagline } from "@/components/LiveInstitution";
+import { CollegeGallery, LiveAbout, LiveAnnouncement, LiveCollegeDocuments, LiveHighlights, LiveTagline } from "@/components/LiveInstitution";
 import { SEED_GALLERY } from "@/lib/demo/gallery";
 import { CtaBand, Section, SectionHeading } from "@/components/ui";
 import { INSTITUTION_CATEGORIES, NGI_INSTITUTIONS } from "@/data/ngiData";
@@ -88,7 +87,7 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
     { id: "library", label: "Library", show: Boolean(site.library?.length) },
     { id: "placements", label: "Placements", show: Boolean(site.placementNotes?.length) },
     { id: "gallery", label: "Gallery", show: hasGallery },
-    { id: "documents", label: "Documents", show: Boolean(site.documents?.length) },
+    { id: "documents", label: "Documents", show: true },
     { id: "contact", label: "Contact", show: true },
   ].filter((section) => section.show);
 
@@ -447,31 +446,7 @@ export default async function InstitutionSitePage({ params }: InstitutionSitePag
       <CollegeGallery collegeId={institution.id} shortName={institution.shortName} tone={nextTone()} />
 
       {/* Documents */}
-      {site.documents?.length ? (
-        <Section id="documents" tone={nextTone()}>
-          <SectionHeading
-            eyebrow="Mandatory disclosure"
-            title="Approvals & official documents"
-            description="Opens the document on the college's official website."
-          />
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {site.documents.map((doc) => (
-              <li key={doc.href}>
-                <a
-                  href={doc.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full items-start gap-3 rounded-xl border border-line bg-white p-4 transition-colors hover:border-primary"
-                >
-                  <FileText className="mt-0.5 h-5 w-5 shrink-0 text-accent-dark" />
-                  <span className="flex-1 text-sm font-medium leading-6 text-slate-800 group-hover:text-primary">{doc.label}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-primary" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
+      <LiveCollegeDocuments collegeId={institution.id} tone={nextTone()} />
 
       {/* Contact + sibling colleges */}
       <Section id="contact" tone={nextTone()}>

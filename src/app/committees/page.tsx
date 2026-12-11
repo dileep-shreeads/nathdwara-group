@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, FileText, Phone, ShieldAlert, Users } from "lucide-react";
+import { ArrowUpRight, Phone, ShieldAlert } from "lucide-react";
+import LiveCommitteeDocs from "@/components/LiveCommitteeDocs";
 import PageHero from "@/components/PageHero";
 import { CtaBand, Section, SectionHeading } from "@/components/ui";
 import { COMMITTEES } from "@/data/campusContent";
-import { INSTITUTION_SITES } from "@/data/institutionSites";
 import { telHref } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
@@ -11,8 +11,6 @@ export const metadata: Metadata = {
   description:
     "Anti-ragging committee, Internal Complaints Committee, Grievance Redressal Cell, Women Development Cell, SC/ST and OBC cells at the Nathdwara Group of Institutions.",
 };
-
-const NLC_COMMITTEE_DOCS = (INSTITUTION_SITES.nlc.documents ?? []).filter((doc) => doc.href.endsWith(".jpg"));
 
 export default function CommitteesPage() {
   return (
@@ -131,27 +129,11 @@ export default function CommitteesPage() {
 
       <Section tone="soft">
         <SectionHeading
-          eyebrow="Nathdwara Law College"
-          title="Law College committees"
-          description="The Law College publishes its committee composition as official notices."
+          eyebrow="Statutory notices"
+          title="Committee orders & official notices"
+          description="Official committee constitution orders published by NGI colleges and updated from the dashboard."
         />
-        <div className="grid gap-4 sm:grid-cols-3">
-          {NLC_COMMITTEE_DOCS.map((doc) => (
-            <a
-              key={doc.href}
-              href={doc.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 hover:border-primary"
-            >
-              <span className="flex items-center gap-3">
-                <Users className="h-5 w-5 text-accent-dark" />
-                <span className="text-sm font-semibold text-primary">{doc.label}</span>
-              </span>
-              <FileText className="h-4 w-4 text-slate-400 group-hover:text-primary" />
-            </a>
-          ))}
-        </div>
+        <LiveCommitteeDocs />
       </Section>
 
       <CtaBand title="Questions about campus safety?" description="Speak to the admission desk or any committee member — every concern is taken seriously." />

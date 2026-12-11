@@ -8,8 +8,12 @@ import {
   Calculator,
 } from "lucide-react";
 import { SCHOLARSHIPS } from "@/data/ngiData";
+import { effectiveMainCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 export default function ScholarshipsSection() {
+  const state = useDemoState();
+  const cms = effectiveMainCms(state?.siteCms).scholarshipsSection;
   const [percentage, setPercentage] = useState<number>(85);
   const [stream, setStream] = useState<string>("engineering");
 
@@ -31,13 +35,13 @@ export default function ScholarshipsSection() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3 border border-amber-500/20">
             <HeartHandshake className="w-3.5 h-3.5 text-amber-400" />
-            <span>Financial Aid &bull; Govt. &amp; Merit Scholarships</span>
+            <span>{cms.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            Scholarships &amp; Fee Concessions
+            {cms.heading}
           </h2>
           <p className="text-slate-300 text-sm sm:text-base mt-2">
-            Committed to accessible higher education in Rajasthan. Benefit from Rajasthan State Government SJE schemes, board merit awards, and special girl child concessions.
+            {cms.description}
           </p>
         </div>
 

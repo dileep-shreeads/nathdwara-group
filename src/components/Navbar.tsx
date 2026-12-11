@@ -14,7 +14,9 @@ import {
   X,
 } from "lucide-react";
 import { NGI_INSTITUTIONS } from "@/data/ngiData";
-import { NAV_GROUPS, SITE_CONTACT, telHref, type NavLink } from "@/data/siteConfig";
+import { telHref, type NavLink } from "@/data/siteConfig";
+import { effectiveHeaderCms } from "@/lib/demo/cms";
+import { useDemoState } from "@/lib/demo/store";
 
 interface NavbarProps {
   onOpenEnquiry?: () => void;
@@ -58,6 +60,8 @@ function DropdownLink({ item, onNavigate }: { item: NavLink; onNavigate: () => v
 }
 
 export default function Navbar({ onOpenEnquiry }: NavbarProps) {
+  const state = useDemoState();
+  const headerCms = effectiveHeaderCms(state?.siteCms);
   const pathname = usePathname();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,13 +120,13 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
     }`;
 
   const groups = [
-    NAV_GROUPS[0],
+    ...(headerCms.navGroups[0] ? [headerCms.navGroups[0]] : []),
     {
       label: "Colleges",
       match: ["/institutions", ...COLLEGE_PATHS],
       items: [],
     },
-    ...NAV_GROUPS.slice(1),
+    ...headerCms.navGroups.slice(1),
   ];
 
   return (
@@ -136,29 +140,41 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
         >
           <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between gap-4 px-4 text-xs sm:px-6 lg:px-8">
             <div className="flex items-center gap-5">
-              <a href={telHref(SITE_CONTACT.admissionPhone)} className="inline-flex items-center gap-1.5 hover:text-primary">
+              <a href={telHref(headerCms.admissionPhone)} className="inline-flex items-center gap-1.5 hover:text-primary">
                 <Phone className="h-3.5 w-3.5 text-accent-dark" />
-                {SITE_CONTACT.admissionPhone}
+                {headerCms.admissionPhone}
               </a>
-              <a href={`mailto:${SITE_CONTACT.email}`} className="hidden items-center gap-1.5 hover:text-primary xl:inline-flex">
+              <a href={`mailto:${headerCms.email}`} className="hidden items-center gap-1.5 hover:text-primary xl:inline-flex">
                 <Mail className="h-3.5 w-3.5 text-accent-dark" />
-                {SITE_CONTACT.email}
+                {headerCms.email}
               </a>
               <span className="inline-flex items-center gap-1.5 font-medium text-rose-700">
                 <ShieldAlert className="h-3.5 w-3.5" />
-                Anti-Ragging Helpline {SITE_CONTACT.antiRaggingHelpline}
+                Anti-Ragging Helpline {headerCms.antiRaggingHelpline}
               </span>
             </div>
             <div className="flex items-center gap-5">
-              <Link href="/disclosures" className="hover:text-primary">
-                Mandatory Disclosures
-              </Link>
-              <Link href="/news" className="hover:text-primary">
-                News &amp; Events
-              </Link>
-              <Link href="/committees" className="hidden hover:text-primary xl:inline">
-                Grievance Redressal
-              </Link>
+              {headerCms.utilityLinks.map((uLink, idx) =>
+                uLink.external ? (
+                  <a
+                    key={`${uLink.href}-${idx}`}
+                    href={uLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`hover:text-primary ${idx >= 2 ? "hidden xl:inline" : ""}`}
+                  >
+                    {uLink.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={`${uLink.href}-${idx}`}
+                    href={uLink.href}
+                    className={`hover:text-primary ${idx >= 2 ? "hidden xl:inline" : ""}`}
+                  >
+                    {uLink.label}
+                  </Link>
+                ),
+              )}
               <Link href="/login" className="inline-flex items-center gap-1 font-semibold text-primary hover:text-accent-dark">
                 <User className="h-3.5 w-3.5" />
                 Student Portal
@@ -178,21 +194,20 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
               href="/"
               onClick={closeAll}
               className="flex min-w-0 shrink items-center gap-3"
-              aria-label="Nathdwara Group of Institutions — home"
+              aria-label={`${headerCms.brandTitle} — home`}
             >
               <img
-                src="/ngi-logo.png"
+                src={headerCms.logoSrc || "/ngi-logo.png"}
                 alt=""
                 className="h-11 w-auto shrink-0 object-contain md:h-14"
                 loading="eager"
               />
               <span className="min-w-0 leading-tight">
                 <span className="block truncate font-display text-[15px] font-bold tracking-tight text-primary sm:text-lg">
-                  Nathdwara Group
-                  <span className="hidden sm:inline"> of Institutions</span>
+                  {headerCms.brandTitle}
                 </span>
                 <span className="block truncate text-[11px] font-medium text-slate-500 sm:text-xs">
-                  <span className="hidden sm:inline">Upali Odan, </span>Nathdwara · Rajasthan
+                  {headerCms.brandSubtitle}
                 </span>
               </span>
             </Link>
@@ -286,29 +301,42 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
                 );
               })}
 
-              <Link href="/news" className={topLinkClass(isActive(["/news"]))}>
-                News
-              </Link>
-              <Link href="/contact" className={topLinkClass(isActive(["/contact"]))}>
-                Contact
-              </Link>
+              {headerCms.directLinks.map((dLink) =>
+                dLink.external ? (
+                  <a
+                    key={dLink.href}
+                    href={dLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={topLinkClass(false)}
+                  >
+                    {dLink.label}
+                  </a>
+                ) : (
+                  <Link key={dLink.href} href={dLink.href} className={topLinkClass(isActive([dLink.href]))}>
+                    {dLink.label}
+                  </Link>
+                ),
+              )}
             </nav>
 
             <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
-                className="hidden rounded-lg border border-line px-3.5 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary 2xl:inline-flex"
-              >
-                Enquire
-              </button>
+              {headerCms.showEnquireButton ? (
+                <button
+                  type="button"
+                  onClick={onOpenEnquiry}
+                  className="hidden rounded-lg border border-line px-3.5 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary 2xl:inline-flex"
+                >
+                  Enquire
+                </button>
+              ) : null}
               <Link
-                href="/admissions"
+                href={headerCms.ctaHref || "/admissions"}
                 onClick={closeAll}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-bold text-primary shadow-sm transition-colors hover:bg-accent-dark sm:px-4 sm:text-sm"
               >
                 <span className="sm:hidden">Apply</span>
-                <span className="hidden sm:inline">Admission 2026-27</span>
+                <span className="hidden sm:inline">{headerCms.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <button
@@ -399,8 +427,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
               })}
 
               {[
-                { label: "News & Events", href: "/news" },
-                { label: "Contact", href: "/contact" },
+                ...headerCms.directLinks.map((d) => ({ label: d.label, href: d.href })),
+                { label: "Academic Calendar", href: "/academic-calendar" },
                 { label: "Student Portal", href: "/login" },
               ].map((link) => (
                 <Link
@@ -416,13 +444,13 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
               ))}
 
               <div className="mt-3 space-y-2 border-t border-line pt-4 text-sm">
-                <a href={telHref(SITE_CONTACT.admissionPhone)} className="flex items-center gap-2 font-semibold text-primary">
+                <a href={telHref(headerCms.admissionPhone)} className="flex items-center gap-2 font-semibold text-primary">
                   <Phone className="h-4 w-4 text-accent-dark" />
-                  Admission helpline {SITE_CONTACT.admissionPhone}
+                  Admission helpline {headerCms.admissionPhone}
                 </a>
                 <p className="flex items-center gap-2 font-medium text-rose-700">
                   <ShieldAlert className="h-4 w-4" />
-                  Anti-Ragging Helpline {SITE_CONTACT.antiRaggingHelpline}
+                  Anti-Ragging Helpline {headerCms.antiRaggingHelpline}
                 </p>
               </div>
             </nav>

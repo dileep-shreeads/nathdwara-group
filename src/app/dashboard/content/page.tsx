@@ -2,45 +2,92 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ExternalLink, ImagePlus, Pencil, RotateCcw, Trash2, Upload } from "lucide-react";
+import { CalendarDays, ExternalLink, FileCheck2, RotateCcw } from "lucide-react";
 import { useDashboard } from "@/components/dashboard/DashboardShell";
-import { Badge, Button, Card, EmptyState, Field, FilterTabs, FormError, Input, Modal, PageHeader, Select, Textarea, toast } from "@/components/dashboard/ui";
-import { effectiveContent } from "@/lib/demo/content";
-import { GALLERY_CATEGORIES } from "@/lib/demo/gallery";
+import { MediaManager } from "@/components/dashboard/MediaManager";
+import { HeaderFooterCmsEditor, MainWebsiteCmsEditor } from "@/components/dashboard/SiteCmsEditors";
+import { Badge, Button, Card, Field, FilterTabs, FormError, Input, PageHeader, Select, Textarea, toast } from "@/components/dashboard/ui";
+import { canManageSiteCms, effectiveContent } from "@/lib/demo/content";
 import { formatDateTime } from "@/lib/demo/selectors";
-import type { GalleryCategory, GalleryItem } from "@/lib/demo/types";
-import { addGalleryItem, deleteGalleryItem, resetContent, saveContent, updateGalleryItem } from "@/lib/services";
+import { resetContent, saveContent } from "@/lib/services";
+
+type ContentTab = "main" | "chrome" | "college" | "media";
 
 export default function ContentPage() {
   const { user, state } = useDashboard();
+  const isSuper = canManageSiteCms(user);
   const colleges = user.collegeId ? state.colleges.filter((c) => c.id === user.collegeId) : state.colleges;
   const [collegeId, setCollegeId] = useState(colleges[0].id);
-  const [tab, setTab] = useState<"page" | "gallery">("page");
+  const [tab, setTab] = useState<ContentTab>(isSuper ? "main" : "college");
   const college = state.colleges.find((c) => c.id === collegeId)!;
-  const photos = state.gallery.filter((g) => g.collegeId === collegeId);
+  const media = state.gallery.filter((g) => g.collegeId === collegeId);
+
+  const tabOptions: { value: ContentTab; label: string; count?: number }[] = isSuper
+    ? [
+        { value: "main", label: "Main Website" },
+        { value: "chrome", label: "Header & Footer" },
+        { value: "college", label: "College Pages" },
+        { value: "media", label: "Gallery & Videos", count: media.length },
+      ]
+    : [
+        { value: "college", label: "Page content" },
+        { value: "media", label: "Gallery & Videos", count: media.length },
+      ];
 
   return (
     <>
       <PageHeader
-        title="Website content"
-        description="Edit the main content of each college's public page and its photo gallery."
+        title="Website content & CMS"
+        description={
+          isSuper
+            ? "Manage the homepage, header, footer, individual college pages, photos and uploaded videos."
+            : "Edit your college's public page, photos and videos."
+        }
         actions={
-          <Link href={`/${collegeId}`} target="_blank" className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-primary hover:bg-soft">
-            View {college.shortName} page <ExternalLink className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/dashboard/documents"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-semibold text-primary hover:bg-soft"
+            >
+              <FileCheck2 className="h-4 w-4 text-accent-dark" /> Documents
+            </Link>
+            <Link
+              href="/dashboard/calendar"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-semibold text-primary hover:bg-soft"
+            >
+              <CalendarDays className="h-4 w-4 text-accent-dark" /> Academic Calendar
+            </Link>
+            <Link
+              href={tab === "main" || tab === "chrome" ? "/" : `/${collegeId}`}
+              target="_blank"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-semibold text-primary hover:bg-soft"
+            >
+              View {tab === "main" || tab === "chrome" ? "Website" : college.shortName} <ExternalLink className="h-4 w-4" />
+            </Link>
+          </div>
         }
       />
 
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        {colleges.length > 1 ? (
-          <Select aria-label="College" value={collegeId} onChange={(e) => setCollegeId(e.target.value)} options={colleges.map((c) => ({ value: c.id, label: `${c.shortName} — ${c.name}` }))} className="sm:max-w-md" />
-        ) : (
+        <FilterTabs value={tab} onChange={setTab} options={tabOptions} />
+
+        {(tab === "college" || tab === "media") && colleges.length > 1 ? (
+          <Select
+            aria-label="College"
+            value={collegeId}
+            onChange={(e) => setCollegeId(e.target.value)}
+            options={colleges.map((c) => ({ value: c.id, label: `${c.shortName} — ${c.name}` }))}
+            className="sm:max-w-md"
+          />
+        ) : tab === "college" || tab === "media" ? (
           <p className="text-sm font-semibold text-primary">{college.name}</p>
-        )}
-        <FilterTabs value={tab} onChange={setTab} options={[{ value: "page", label: "Page content" }, { value: "gallery", label: "Gallery", count: photos.length }]} />
+        ) : null}
       </div>
 
-      {tab === "page" ? <PageContentForm key={collegeId} collegeId={collegeId} /> : <GalleryManager collegeId={collegeId} photos={photos} />}
+      {tab === "main" && isSuper ? <MainWebsiteCmsEditor /> : null}
+      {tab === "chrome" && isSuper ? <HeaderFooterCmsEditor /> : null}
+      {tab === "college" ? <PageContentForm key={collegeId} collegeId={collegeId} /> : null}
+      {tab === "media" ? <MediaManager collegeId={collegeId} items={media} /> : null}
     </>
   );
 }
@@ -83,7 +130,7 @@ function PageContentForm({ collegeId }: { collegeId: string }) {
 
   return (
     <Card
-      title="Page content"
+      title="College page content"
       description={override?.updatedAt ? `Last edited by ${override.updatedBy} · ${formatDateTime(override.updatedAt)}` : "Showing the official content from the college website."}
       actions={override ? <Badge tone="amber">Edited</Badge> : <Badge tone="green">Official</Badge>}
     >
@@ -108,7 +155,7 @@ function PageContentForm({ collegeId }: { collegeId: string }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button onClick={save} loading={busy === "save"}>
-          Save & publish
+          Save &amp; publish
         </Button>
         {override ? (
           <Button variant="secondary" onClick={restore} loading={busy === "reset"}>
@@ -117,177 +164,5 @@ function PageContentForm({ collegeId }: { collegeId: string }) {
         ) : null}
       </div>
     </Card>
-  );
-}
-
-function GalleryManager({ collegeId, photos }: { collegeId: string; photos: GalleryItem[] }) {
-  const [editing, setEditing] = useState<GalleryItem | "new" | null>(null);
-  const [deleting, setDeleting] = useState<GalleryItem | null>(null);
-
-  return (
-    <Card
-      title="Gallery"
-      description="Photos appear on the public Gallery page and on this college's page."
-      actions={
-        <Button size="sm" onClick={() => setEditing("new")}>
-          <ImagePlus className="h-4 w-4" /> Add photo
-        </Button>
-      }
-    >
-      {photos.length === 0 ? (
-        <EmptyState title="No photos yet" description="Add campus, event or sports photos for this college." action={<Button onClick={() => setEditing("new")}>Add photo</Button>} />
-      ) : (
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-          {photos.map((photo) => (
-            <li key={photo.id} className="overflow-hidden rounded-xl border border-line bg-white">
-              <div className="relative aspect-[4/3] bg-soft">
-                <img src={photo.src} alt={photo.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                <span className="absolute left-2 top-2">
-                  <Badge tone="navy">{photo.category}</Badge>
-                </span>
-              </div>
-              <div className="flex items-start justify-between gap-2 p-3">
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-primary">{photo.title}</span>
-                  <span className="text-xs text-slate-500">{photo.date ?? "—"}{photo.uploaded ? " · uploaded" : ""}</span>
-                </span>
-                <span className="flex shrink-0">
-                  <Button size="sm" variant="ghost" aria-label={`Edit ${photo.title}`} onClick={() => setEditing(photo)}>
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                  <Button size="sm" variant="ghost" aria-label={`Delete ${photo.title}`} onClick={() => setDeleting(photo)}>
-                    <Trash2 className="h-4 w-4 text-rose-600" />
-                  </Button>
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {editing ? <PhotoModal key={editing === "new" ? "new" : editing.id} collegeId={collegeId} photo={editing === "new" ? null : editing} onClose={() => setEditing(null)} /> : null}
-      <Modal
-        open={deleting !== null}
-        onClose={() => setDeleting(null)}
-        title="Delete photo?"
-        description={deleting?.title}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setDeleting(null)}>
-              Cancel
-            </Button>
-            <Button
-              variant="danger"
-              onClick={async () => {
-                if (!deleting) return;
-                const result = await deleteGalleryItem(deleting.id);
-                setDeleting(null);
-                toast(result.ok ? "Photo deleted" : result.error, result.ok ? "success" : "error");
-              }}
-            >
-              Delete
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-slate-600">It will be removed from the public gallery.</p>
-      </Modal>
-    </Card>
-  );
-}
-
-/** Downscale an uploaded photo so it fits comfortably in browser storage. */
-async function resizeImage(file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file);
-  let maxSide = 1280;
-  let quality = 0.82;
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const url = canvas.toDataURL("image/jpeg", quality);
-    if (url.length < 450_000 * 1.37) return url;
-    maxSide = Math.round(maxSide * 0.8);
-    quality -= 0.08;
-  }
-  throw new Error("too large");
-}
-
-function PhotoModal({ collegeId, photo, onClose }: { collegeId: string; photo: GalleryItem | null; onClose: () => void }) {
-  const [form, setForm] = useState({ title: photo?.title ?? "", category: (photo?.category ?? "Events") as GalleryCategory, date: photo?.date ?? "", src: photo?.src ?? "" });
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  const pickFile = async (file?: File) => {
-    if (!file) return;
-    setError(null);
-    if (!file.type.startsWith("image/")) return setError("Choose an image file (JPG, PNG or WebP).");
-    try {
-      const src = await resizeImage(file);
-      setForm((f) => ({ ...f, src, title: f.title || file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") }));
-    } catch {
-      setError("Couldn't read this image. Try a different photo.");
-    }
-  };
-
-  const save = async () => {
-    setError(null);
-    if (!form.src) return setError("Choose a photo to upload.");
-    setBusy(true);
-    const result = photo
-      ? await updateGalleryItem(photo.id, { title: form.title, category: form.category, date: form.date || undefined })
-      : await addGalleryItem({ collegeId, title: form.title, category: form.category, date: form.date || undefined, src: form.src });
-    setBusy(false);
-    if (!result.ok) return setError(result.error);
-    toast(photo ? "Photo updated" : "Photo added to the gallery");
-    onClose();
-  };
-
-  return (
-    <Modal
-      open
-      onClose={onClose}
-      title={photo ? "Edit photo" : "Add photo"}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button onClick={save} loading={busy}>
-            {photo ? "Save" : "Add to gallery"}
-          </Button>
-        </>
-      }
-    >
-      <div className="space-y-4">
-        {form.src ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-soft">
-            <img src={form.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          </div>
-        ) : null}
-        {!photo ? (
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line px-4 py-6 text-center hover:border-primary">
-            <Upload className="h-5 w-5 text-primary" />
-            <span className="text-sm font-semibold text-primary">{form.src ? "Choose a different photo" : "Choose a photo"}</span>
-            <span className="text-xs text-slate-500">JPG, PNG or WebP. Large photos are resized automatically.</span>
-            <input type="file" accept="image/*" className="sr-only" onChange={(e) => pickFile(e.target.files?.[0])} />
-          </label>
-        ) : null}
-        <Field label="Caption" required>
-          {(id) => <Input id={id} value={form.title} maxLength={90} onChange={(e) => setForm({ ...form, title: e.target.value })} />}
-        </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Category">
-            {(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as GalleryCategory })} options={GALLERY_CATEGORIES.map((c) => ({ value: c, label: c }))} />}
-          </Field>
-          <Field label="Date" hint="e.g. Feb 2026">
-            {(id) => <Input id={id} value={form.date} maxLength={30} onChange={(e) => setForm({ ...form, date: e.target.value })} />}
-          </Field>
-        </div>
-        <FormError message={error} />
-      </div>
-    </Modal>
   );
 }
