@@ -69,7 +69,7 @@ export default function InstitutionsDirectory() {
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                All 6 Institutions
+                All {NGI_INSTITUTIONS.length} Colleges &amp; Centres
               </button>
               {Object.entries(INSTITUTION_CATEGORIES).map(([key, label]) => (
                 <button

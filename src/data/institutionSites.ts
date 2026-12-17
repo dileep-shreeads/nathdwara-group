@@ -105,7 +105,8 @@ const GROUP_MISSION = [
 ];
 
 const OFFICE_CONTACTS: InstitutionContactPerson[] = [
-  { name: "Admission Helpline", role: "All NGI colleges", phone: "+91 95713 45444" },
+  { name: "Admission Helpline", role: "All NGI colleges", phone: "+91 95098 24132" },
+  { name: "Admissions Desk", role: "Enquiries & Counselling", phone: "+91 95098 36956", email: "info@nathdwarainstitute.com" },
   { name: "Mr. Deepesh Parikh", role: "Managing Director", phone: "+91 98292 34138", email: "md@nathdwarainstitute.com" },
 ];
 
@@ -114,24 +115,74 @@ const NIBM = "https://www.nibmedu.com";
 
 export const INSTITUTION_SITES: Record<string, InstitutionSiteContent> = {
   niet: {
-    tagline: "Engineering & technology education on the NGI campus",
+    tagline: "Approved by AICTE, New Delhi · Affiliated to RTU Kota & BTER Jodhpur",
     heroImage: "/institutions/niet.jpg",
     sourceUrl: `${NGI}/niet/`,
     welcome: [
-      "Nathdwara Institute of Engineering and Technology (NIET) is the engineering and technology wing of the Nathdwara Group of Institutions, located on the group campus at Upali Odan, Nathdwara in Rajsamand district.",
-      "NIET shares the group's campus facilities — central library, laboratories, separate boys' and girls' hostels, canteen and a fleet of college buses covering towns within 50 km. Contact the admission desk for the current programmes, eligibility and session dates.",
+      "Nathdwara Institute of Engineering and Technology (NIET) is the engineering and polytechnic wing of the Nathdwara Group of Institutions, located on the group campus at Upali Oden, Nathdwara in Rajsamand district.",
+      "Approved by AICTE, New Delhi and affiliated to Rajasthan Technical University (RTU), Kota and BTER, Jodhpur, NIET offers B.Tech degrees in Civil, Electrical, Mechanical, and Electronics & Communication Engineering alongside Polytechnic Diplomas in Electrical and Mechanical Engineering.",
     ],
     highlights: [
-      "Part of the six-college NGI campus at Upali Odan, Nathdwara",
-      "Shared library, laboratories and computer facilities",
-      "Separate boys' and girls' hostels with mess",
-      "College buses from Udaipur, Nathdwara, Kankroli, Mavli and more",
+      "Approved by AICTE, New Delhi · Affiliated to RTU Kota & BTER Jodhpur",
+      "B.Tech: Civil, Electrical, Mechanical & Electronics & Communication",
+      "Polytechnic Diploma: Electrical Engineering & Mechanical Engineering",
+      "Shared NGI laboratories, digital library, hostels and 16-bus fleet",
     ],
     courseMatch: ["NIET"],
-    phone: "+91 95713 45444",
+    phone: "+91 95098 24132",
     vision: GROUP_VISION,
     mission: GROUP_MISSION,
     messages: [CHAIRMAN_MESSAGE],
+    programmes: [
+      {
+        name: "B.Tech Civil Engineering",
+        duration: "4 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10+2 with Physics, Chemistry & Mathematics (REAP / JEE Main or Direct Merit)",
+        careers: ["Structural Engineer", "PWD / NHAI", "Highway & Urban Infrastructure"],
+      },
+      {
+        name: "B.Tech Electrical Engineering",
+        duration: "4 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10+2 with Physics & Mathematics",
+        careers: ["Power Grid & AVVNL", "Renewable Energy", "Industrial Automation"],
+      },
+      {
+        name: "B.Tech Mechanical Engineering",
+        duration: "4 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10+2 with Physics, Chemistry & Mathematics",
+        careers: ["Automotive (Maruti/Hyundai)", "Manufacturing & Design", "Thermal Plants"],
+      },
+      {
+        name: "B.Tech Electronics & Communication Engineering",
+        duration: "4 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10+2 with Physics & Mathematics",
+        careers: ["Embedded & IoT", "Telecom", "Industrial Electronics (Secure Meters/Pyrotech)"],
+      },
+      {
+        name: "Polytechnic Diploma — Electrical Engineering",
+        duration: "3 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10th pass (Lateral entry available for 12th Science / ITI)",
+        careers: ["Junior Engineer", "DISCOM Technician", "Solar & Power Plants"],
+      },
+      {
+        name: "Polytechnic Diploma — Mechanical Engineering",
+        duration: "3 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10th pass (Lateral entry available for 12th Science / ITI)",
+        careers: ["Plant Maintenance", "Automotive & Cement Industries", "Railways"],
+      },
+    ],
     documents: [
       { label: "Management Committee", href: `${NGI}/niet/wp-content/uploads/2022/05/Management-Commitee.jpg` },
     ],
@@ -232,12 +283,12 @@ export const INSTITUTION_SITES: Record<string, InstitutionSiteContent> = {
         ],
       },
       {
-        name: "B.Sc. (PCM / BZC)",
+        name: "B.Sc. (PCM / BCZ / PCC)",
         duration: "3 years · 6 semesters",
         seats: "70",
         fee: "₹11,000 per semester",
         eligibility: "10+2 with Science stream",
-        subjects: ["Physics, Chemistry, Mathematics", "Botany, Zoology, Chemistry"],
+        subjects: ["Physics, Chemistry, Mathematics (PCM)", "Botany, Chemistry, Zoology (BCZ)", "Physics, Chemistry, Computer Science (PCC)"],
       },
       {
         name: "ITEP B.Sc. B.Ed. (Secondary)",
@@ -390,6 +441,14 @@ export const INSTITUTION_SITES: Record<string, InstitutionSiteContent> = {
           "Graduation in any discipline from a recognised university — 45% (General), 42% (OBC), 40% (SC/ST)",
         careers: ["Advocate", "Legal advisor", "Judicial services aspirant", "Corporate and government legal roles"],
       },
+      {
+        name: "LL.M. (Master of Laws)",
+        duration: "2 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "LL.B. degree from a recognised university as per BCI & ALU Jaipur norms",
+        careers: ["Legal academician", "Judicial services", "Senior legal counsel", "Policy & corporate law"],
+      },
     ],
     library: [
       { value: "~10,000", label: "Books" },
@@ -496,70 +555,114 @@ export const INSTITUTION_SITES: Record<string, InstitutionSiteContent> = {
     contacts: OFFICE_CONTACTS,
   },
 
-  vdsms: {
-    tagline: "Quality, ethical and professional medical-science education",
+  "skill-centre": {
+    tagline: "PMKVY & RSLDC skill development programmes",
     heroImage: "/institutions/vdsms.jpg",
-    sourceUrl: `${NGI}/vdsms1/`,
     welcome: [
-      "Vallabh Darshan Society for Medical Science (VDSMS) is the medical sciences wing of the Nathdwara Group of Institutions at Upali Odan, Nathdwara. Education is not limited to bookish knowledge — it is a tool that gives direction, purpose and values to life, and VDSMS is committed to imparting quality, ethical and professional education with that principle in mind.",
-      "VDSMS aims to equip students with a positive attitude, professional skills and social responsibility so they can build successful careers and contribute to the nation as responsible citizens. The institute also runs skill-development programmes under the PMKVY and RSLDC schemes.",
+      "NGI Skill Development Centre (NGI SDC) is the vocational and livelihood skilling wing of the Nathdwara Group of Institutions at Upali Odan, Nathdwara, empowering youth with practical, job-ready competencies.",
+      "Operating under Pradhan Mantri Kaushal Vikas Yojana (PMKVY) and Rajasthan Skill and Livelihoods Development Corporation (RSLDC) guidelines, the centre provides hands-on workshops, industry-aligned assessments, and placement assistance.",
     ],
     highlights: [
-      "Medical-science education on the NGI campus",
-      "Skill-development programmes under PMKVY & RSLDC",
-      "Shared NGI library, laboratories, hostels and transport",
-      "Managed by a dedicated manager and the NGI secretary",
+      "PMKVY (Pradhan Mantri Kaushal Vikas Yojana) skill programmes",
+      "RSLDC (Rajasthan Skill and Livelihoods Development Corporation) courses",
+      "Practical workshop training with industry-aligned certification",
+      "Shared NGI campus facilities, library, hostels and bus connectivity",
     ],
-    courseMatch: ["VDSMS"],
-    phone: "+91 96368 15142",
+    courseMatch: ["NGI SDC", "Skill Development"],
+    phone: "+91 95098 24132",
     vision: GROUP_VISION,
     mission: GROUP_MISSION,
-    messages: [
-      CHAIRMAN_MESSAGE,
+    messages: [CHAIRMAN_MESSAGE, DIRECTOR_MESSAGE("NGI Skill Development Centre")],
+    programmes: [
       {
-        name: "Mr. Deepesh Parikh",
-        role: "Managing Director",
-        text: [
-          "Education is not limited to bookish knowledge but it is a tool that gives direction, purpose and values to life. Our institution, Vallabh Darshan Society for Medical Sciences, is committed to imparting quality, ethical and professional education keeping this core principle in mind.",
-          "Our aim is to equip the students with a positive attitude, professional skills and social responsibility so that they can not only build a successful career but also contribute to the development of the nation as a responsible citizen. Let us join together and take this sacred endeavour of education to new heights.",
-        ],
+        name: "PMKVY Skill Certification Programmes",
+        duration: "6 - 12 months",
+        seats: "On enquiry",
+        fee: "As per PMKVY norms",
+        eligibility: "10th / 12th Standard pass",
+        careers: ["Certified technical & service sector roles", "Industry placement support"],
+      },
+      {
+        name: "RSLDC Vocational Training Programmes",
+        duration: "3 - 12 months",
+        seats: "On enquiry",
+        fee: "As per RSLDC norms",
+        eligibility: "10th / 12th pass Rajasthan youth",
+        careers: ["Job-linked industrial, retail & hospitality roles across Rajasthan"],
       },
     ],
-    documents: [
-      { label: "Management Committee", href: `${NGI}/niet/wp-content/uploads/2022/05/Management-Commitee.jpg` },
-    ],
-    contacts: [
-      { name: "Dr. Pankaj Rathi", role: "Manager", phone: "+91 96368 15142", email: "infopankajrathi@gmail.com" },
-      { name: "Mr. Deepesh Parikh", role: "Secretary", phone: "+91 98292 34138", email: "md@nathdwarainstitute.com" },
-    ],
+    contacts: OFFICE_CONTACTS,
   },
 
   "ayurved-nursing": {
-    tagline: "Nursing education rooted in Ayurveda",
+    tagline: "Approved by Govt. of Rajasthan · Affiliated to Dr. S. R. Rajasthan Ayurved University, Jodhpur",
     heroImage: "/institutions/ayurved-nursing.jpg",
     welcome: [
-      "Nathdwara College of B.Sc. Ayurveda Nursing (NCAN) trains nursing professionals who combine modern patient care with the Ayurvedic tradition, on the Nathdwara Group campus at Upali Odan. The college is approved by the Government of Rajasthan and affiliated to Dr. Sarvepalli Radhakrishnan Rajasthan Ayurved University, Jodhpur.",
+      "Nathdwara College of B.Sc. Ayurved Nursing (NCAN) trains nursing professionals who combine modern patient care with the Ayurvedic tradition, on the Nathdwara Group campus at Upali Odan. The college is approved by the Government of Rajasthan and affiliated to Dr. Sarvepalli Radhakrishnan Rajasthan Ayurved University, Jodhpur.",
       "Students share the group's library, hostels, canteen and transport. Contact the admission desk to confirm current course availability, eligibility and the admission schedule.",
     ],
     highlights: [
-      "B.Sc. Ayurveda Nursing programme",
+      "B.Sc. Ayurved Nursing degree programme",
       "Affiliated to Dr. S. R. Rajasthan Ayurved University, Jodhpur",
+      "Approved by Government of Rajasthan",
       "Separate girls' and boys' hostels on campus",
       "Shared NGI library, canteen and transport",
-      "Scholarship support under state and NGI schemes",
     ],
     courseMatch: ["NCAN"],
-    phone: "+91 95713 45444",
+    phone: "+91 95098 24132",
     vision: GROUP_VISION,
     mission: GROUP_MISSION,
+    programmes: [
+      {
+        name: "B.Sc. Ayurved Nursing",
+        duration: "4 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10+2 with Physics, Chemistry & Biology (PCB) as per DSRRAU Jodhpur norms",
+        careers: ["Ayurvedic Hospital Staff Nurse", "Panchakarma Specialist Nurse", "Ayush Wellness Clinics"],
+      },
+    ],
+    contacts: OFFICE_CONTACTS,
+  },
+
+  "ayurved-training": {
+    tagline: "Approved by Govt. of Rajasthan, Jaipur · Affiliated to Rajasthan Ayurveda Nursing Council (RANC), Jaipur",
+    heroImage: "/institutions/ayurved-nursing-card.jpg",
+    welcome: [
+      "Nathdwara Ayurved Nursing Training Centre (NANTC) offers specialised diploma training in Ayurved Nursing & Pharmacy on the Nathdwara Group campus at Upali Odan, Nathdwara.",
+      "Approved by the Government of Rajasthan, Jaipur and affiliated to the Rajasthan Ayurveda Nursing Council (RANC), Jaipur, the centre prepares skilled para-medical and Ayurved nursing professionals through DAN&P.",
+    ],
+    highlights: [
+      "DAN&P — Diploma in Ayurved Nursing & Pharmacy",
+      "Approved by Government of Rajasthan, Jaipur",
+      "Affiliated to Rajasthan Ayurveda Nursing Council (RANC), Jaipur",
+      "Shared NGI campus hostels, library, laboratories and transport",
+    ],
+    courseMatch: ["NANTC"],
+    phone: "+91 95098 24132",
+    vision: GROUP_VISION,
+    mission: GROUP_MISSION,
+    programmes: [
+      {
+        name: "DAN&P (Diploma in Ayurved Nursing & Pharmacy)",
+        duration: "2.5 years",
+        seats: "On enquiry",
+        fee: "On enquiry",
+        eligibility: "10+2 with Science (PCB) or recognised equivalent as per RANC Jaipur norms",
+        careers: ["Government Ayush Clinics", "Ayurvedic Dispensaries", "Herbal Pharmacy In-charge"],
+      },
+    ],
     contacts: OFFICE_CONTACTS,
   },
 };
 
-/** Old WordPress-style paths that should land on the same institution site */
+/** Old or short paths that should land on the same institution site */
 export const INSTITUTION_SLUG_ALIASES: Record<string, string> = {
-  vdsms1: "vdsms",
+  vdsms: "skill-centre",
+  vdsms1: "skill-centre",
+  "ngi-sdc": "skill-centre",
   ncan: "ayurved-nursing",
+  nantc: "ayurved-training",
 };
 
 export function getInstitutionCourses(institutionId: string): Course[] {

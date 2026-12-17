@@ -27,7 +27,7 @@ export default function CourseFinder() {
     "Teacher Education",
     "Law",
     "Ayurveda Nursing",
-    "Medical Sciences",
+    "Skill Development",
     "Life Sciences",
     "Basic Sciences",
     "Technical Trades",

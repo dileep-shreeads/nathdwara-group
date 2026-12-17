@@ -133,7 +133,7 @@ export default function DocumentsPage() {
         <DocumentModal
           key={editing === "new" ? "new" : editing.id}
           doc={editing === "new" ? null : editing}
-          defaultCollegeId={user.collegeId ?? (collegeFilter !== "all" ? collegeFilter : "vdsms")}
+          defaultCollegeId={user.collegeId ?? (collegeFilter !== "all" ? collegeFilter : "skill-centre")}
           onClose={() => setEditing(null)}
         />
       ) : null}
@@ -310,7 +310,7 @@ function DocumentModal({
             <Input
               id={id}
               value={form.label}
-              placeholder="e.g. VDSMS Management Committee / Affiliation Order 2026-27"
+              placeholder="e.g. Affiliation Order 2026-27 / RANC Approval Letter"
               onChange={(e) => setForm({ ...form, label: e.target.value })}
             />
           )}

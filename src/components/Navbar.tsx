@@ -23,12 +23,13 @@ interface NavbarProps {
 }
 
 const COLLEGE_SUMMARY: Record<string, string> = {
-  niet: "Engineering & Technology",
-  nibm: "BCA, B.Sc., M.Sc. & B.Ed. · MLSU",
-  nlc: "LL.B. (3 Years) · BCI approved",
-  "ayurved-nursing": "B.Sc. Ayurveda Nursing",
-  vdsms: "Medical Science · PMKVY & RSLDC",
+  nibm: "ITEP, BCA, B.Sc. & M.Sc. · MLSU",
+  nlc: "LL.B. & LL.M. · BCI approved",
+  niet: "B.Tech & Polytechnic · RTU / BTER",
   npiti: "NCVT Electrician & Fitter",
+  "skill-centre": "PMKVY & RSLDC Skill Courses",
+  "ayurved-nursing": "B.Sc. Ayurved Nursing · DSRRAU",
+  "ayurved-training": "DAN&P · RANC Jaipur",
 };
 
 const COLLEGE_PATHS = NGI_INSTITUTIONS.map((institution) => `/${institution.id}`);
@@ -255,7 +256,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
                         {isColleges ? (
                           <div className="p-3">
                             <p className="px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                              Six constituent colleges · one campus
+                              Seven constituent colleges &amp; centres · one campus
                             </p>
                             <div className="grid grid-cols-2 gap-1">
                               {NGI_INSTITUTIONS.map((institution) => (

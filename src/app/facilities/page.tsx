@@ -28,7 +28,7 @@ export default function FacilitiesPage() {
       <PageHero
         eyebrow="Campus & facilities"
         title="Everything you need on one campus"
-        description="Libraries, eleven laboratories, residential hostels, a 1,000-seat canteen and a 16-bus transport fleet — shared by all six NGI colleges at Upali Odan, Nathdwara."
+        description="Libraries, eleven laboratories, residential hostels, a 1,000-seat canteen and a 16-bus transport fleet — shared by all seven NGI colleges and centres at Upali Odan, Nathdwara."
         image="/institutions/nibm-card.jpg"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Campus", href: "/campus-life" }, { label: "Facilities" }]}
       />

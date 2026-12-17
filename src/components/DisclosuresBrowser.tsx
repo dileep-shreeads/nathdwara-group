@@ -122,6 +122,7 @@ export default function DisclosuresBrowser() {
 
         {colleges.map(({ institution, documents }) => (
           <section key={institution.id} id={`docs-${institution.id}`} className="scroll-mt-32">
+            {institution.id === "skill-centre" ? <span id="docs-vdsms" className="scroll-mt-32" /> : null}
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-dark">{institution.shortName}</p>

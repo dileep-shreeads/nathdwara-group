@@ -35,12 +35,14 @@ export async function POST(request: Request) {
     if (!inferredCollege) {
       if (course.includes("B.Tech") || course.includes("Engineering") || course.includes("Polytechnic")) {
         inferredCollege = "NIET";
-      } else if (course.includes("Law") || course.includes("LL.B")) {
+      } else if (course.includes("Law") || course.includes("LL.B") || course.includes("LL.M")) {
         inferredCollege = "NLC";
+      } else if (course.includes("DAN&P")) {
+        inferredCollege = "NANTC";
       } else if (course.includes("Ayurved") || course.includes("Nursing")) {
         inferredCollege = "NCAN";
-      } else if (course.includes("DMLT") || course.includes("Radiation") || course.includes("Medical")) {
-        inferredCollege = "VDSMS";
+      } else if (course.includes("PMKVY") || course.includes("RSLDC") || course.includes("Skill")) {
+        inferredCollege = "NGI SDC";
       } else if (course.includes("ITI") || course.includes("Electrician") || course.includes("Fitter")) {
         inferredCollege = "NPITI";
       } else {

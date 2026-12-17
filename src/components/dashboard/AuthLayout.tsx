@@ -4,7 +4,7 @@ import { ArrowLeft, BarChart3, ClipboardCheck, IndianRupee, ShieldCheck } from "
 const POINTS = [
   { icon: ClipboardCheck, title: "Admissions in one place", text: "Enquiries, applications, document checks and seat allotment." },
   { icon: IndianRupee, title: "Fees & receipts", text: "Instalments, scholarships and printable receipts." },
-  { icon: BarChart3, title: "Live overview", text: "Leads, conversions and collections across all six colleges." },
+  { icon: BarChart3, title: "Live overview", text: "Leads, conversions and collections across all seven colleges." },
   { icon: ShieldCheck, title: "Role-based access", text: "Staff see only the modules and college they manage." },
 ];
 
@@ -34,7 +34,7 @@ export default function AuthLayout({ title, subtitle, children, wide }: { title:
             </span>
           </Link>
           <h2 className="mt-14 max-w-md font-display text-4xl font-bold leading-tight tracking-tight">
-            One portal for <span className="text-accent">six colleges</span>.
+            One portal for <span className="text-accent">seven colleges</span>.
           </h2>
           <ul className="mt-10 max-w-md space-y-5">
             {POINTS.map(({ icon: Icon, title: t, text }) => (

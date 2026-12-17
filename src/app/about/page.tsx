@@ -78,8 +78,8 @@ const TIMELINE = [
   },
   {
     year: "2018",
-    title: "Healthcare & Skill Development Wings",
-    desc: "Inception of Nathdwara College of B.Sc. Ayurveda Nursing and Vallabh Darshan Society for Medical Science (VDSMS), integrating healthcare diagnostics and nursing.",
+    title: "Ayurved Nursing & Skill Development Wings",
+    desc: "Inception of Nathdwara College of B.Sc. Ayurved Nursing (NCAN), Nathdwara Ayurved Nursing Training Centre (NANTC), and NGI Skill Development Centre (PMKVY & RSLDC).",
   },
   {
     year: "2021",
@@ -126,7 +126,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Nathdwara Group of Institutions"
         title="A legacy of educational excellence in Mewar."
-        description="NGI brings six premier institutions together in Upali Oden, Nathdwara — empowering over 8,500+ students and alumni across engineering, biotechnology, law, nursing, and vocational trades."
+        description="NGI brings seven constituent colleges and training centres together in Upali Oden, Nathdwara — empowering over 8,500+ students and alumni across biotechnology, law, engineering, ITI, skill development, and Ayurved nursing."
         image="/institutions/nibm-card.jpg"
       />
 
@@ -145,10 +145,10 @@ export default function AboutPage() {
             Located amidst the scenic Aravali hills in Upali Oden, Nathdwara (just 40 minutes from Udaipur), the Nathdwara Group of Institutions (NGI) has grown into one of southern Rajasthan&apos;s most respected educational clusters.
           </p>
           <p className="mt-4 text-sm sm:text-base leading-7 text-slate-600">
-            Our campus brings together six specialist institutions: <strong>Nathdwara Institute of Engineering and Technology (NIET)</strong>, <strong>Nathdwara Institute of Biotechnology &amp; Management (NIBM)</strong>, <strong>Nathdwara Law College (NLC)</strong>, <strong>Nathdwara College of B.Sc. Ayurveda Nursing (NCAN)</strong>, <strong>Vallabh Darshan Society for Medical Science (VDSMS)</strong>, and <strong>Nathdwara Private ITI (NPITI)</strong>.
+            Our campus brings together seven specialist institutions and centres: <strong>Nathdwara Institute of Biotechnology &amp; Management (NIBM)</strong>, <strong>Nathdwara Law College (NLC)</strong>, <strong>Nathdwara Institute of Engineering and Technology (NIET)</strong>, <strong>Nathdwara Private ITI (NPITI)</strong>, <strong>NGI Skill Development Centre (PMKVY &amp; RSLDC)</strong>, <strong>Nathdwara College of B.Sc. Ayurved Nursing (NCAN)</strong>, and <strong>Nathdwara Ayurved Nursing Training Centre (NANTC)</strong>.
           </p>
           <p className="mt-4 text-sm sm:text-base leading-7 text-slate-600">
-            With over 16+ years of academic service, our mission remains steadfast: providing accessible, high-quality, and career-oriented education that empowers students from all economic backgrounds to build purposeful lives.
+            With 17 years of academic service, our mission remains steadfast: providing accessible, high-quality, and career-oriented education that empowers students from all economic backgrounds to build purposeful lives.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">

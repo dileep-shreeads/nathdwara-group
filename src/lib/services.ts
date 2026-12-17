@@ -261,11 +261,12 @@ export async function createEnquiry(input: EnquiryInput): Promise<Result<Enquiry
 /** Best guess at the college from free-text course names used on the website. */
 export function collegeFromCourse(label = "") {
   const text = label.toLowerCase();
-  if (/b\.?\s?tech|polytechnic|niet|engineer/.test(text)) return "niet";
-  if (/ll\.?\s?b|law|nlc/.test(text)) return "nlc";
+  if (/b\.?\s?tech|polytechnic|niet|engineer|electronics/.test(text)) return "niet";
+  if (/ll\.?\s?b|ll\.?\s?m|law|nlc/.test(text)) return "nlc";
+  if (/dan&p|nantc|ayurved.*training|ranc/.test(text)) return "ayurved-training";
   if (/ayurved|nursing|ncan/.test(text)) return "ayurved-nursing";
   if (/iti|electrician|fitter|npiti/.test(text)) return "npiti";
-  if (/dmlt|medical|vdsms|pmkvy/.test(text)) return "vdsms";
+  if (/pmkvy|rsldc|skill|sdc|vdsms/.test(text)) return "skill-centre";
   return "nibm";
 }
 
@@ -281,13 +282,19 @@ function programmeFromCourse(collegeId: string, label = "") {
     [/bca|computer app/, "nibm-bca"],
     [/m\.?sc/, "nibm-msc-math"],
     [/b\.?sc/, "nibm-bsc"],
-    [/computer science|cse/, "niet-cse"],
+    [/electronics|ece/, "niet-ece"],
+    [/mechanical.*poly|polytechnic.*mech/, "niet-poly-mech"],
+    [/polytechnic|diploma/, "niet-poly-ee"],
+    [/electrical/, "niet-ee"],
+    [/mechanical/, "niet-mech"],
     [/civil/, "niet-civil"],
-    [/polytechnic|diploma/, "niet-poly"],
+    [/ll\.?\s?m/, "nlc-llm"],
     [/ll\.?\s?b/, "nlc-llb"],
     [/fitter/, "npiti-fitter"],
     [/electrician|iti/, "npiti-elec"],
-    [/dmlt/, "vdsms-dmlt"],
+    [/rsldc/, "sdc-rsldc"],
+    [/pmkvy|skill/, "sdc-pmkvy"],
+    [/dan&p/, "nantc-danp"],
     [/nursing/, "ncan-bsc"],
   ];
   const match = rules.find(([re, id]) => re.test(text) && options.some((p) => p.id === id));

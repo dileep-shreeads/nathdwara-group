@@ -30,7 +30,7 @@ export default function HeroSlider() {
     name: "",
     phone: "",
     email: "",
-    course: "B.Tech Computer Science & Engg",
+    course: "B.Tech Civil / Electrical / Mechanical / ECE (NIET)",
   });
 
   // Auto advance slides
@@ -245,18 +245,18 @@ export default function HeroSlider() {
                       onChange={(e) => setFormData({ ...formData, course: e.target.value })}
                       className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B1B3D] text-slate-900 bg-white"
                     >
-                      <option>B.Tech Computer Science &amp; Engg (NIET)</option>
-                      <option>B.Tech Civil Engineering (NIET)</option>
-                      <option>B.Tech Mechanical / Electrical (NIET)</option>
-                      <option>BCA - Computer Applications (NIBM)</option>
-                      <option>B.Sc. PCM / BZC (NIBM)</option>
-                      <option>M.Sc. Maths / Physics / Chemistry / Zoology (NIBM)</option>
-                      <option>ITEP B.Sc. B.Ed. — 4-Year (NIBM)</option>
+                      <option>B.Tech Civil / Electrical / Mechanical / ECE (NIET)</option>
+                      <option>Polytechnic Diploma — Electrical / Mechanical (NIET)</option>
+                      <option>ITEP (B.Sc. B.Ed.) 2 Unit (NIBM)</option>
+                      <option>BCA — Computer Applications (NIBM)</option>
+                      <option>B.Sc. (PCM, BCZ, PCC) (NIBM)</option>
+                      <option>M.Sc. Physics / Chemistry / Maths / Zoology (NIBM)</option>
                       <option>B.Sc.-B.Ed. / B.A.-B.Ed. 4-Year Integrated (NIBM)</option>
-                      <option>LL.B 3-Year Professional (NLC)</option>
-                      <option>B.Sc. Ayurveda Nursing (NCAN)</option>
-                      <option>Medical Science Programmes (VDSMS)</option>
-                      <option>ITI Trades (Electrician / Fitter - NPITI)</option>
+                      <option>LL.B. / LL.M. (NLC)</option>
+                      <option>B.Sc. Ayurved Nursing (NCAN)</option>
+                      <option>DAN&amp;P — Diploma in Ayurved Nursing &amp; Pharmacy (NANTC)</option>
+                      <option>PMKVY / RSLDC Skill Courses (NGI Skill Development Centre)</option>
+                      <option>ITI Electrician / Fitter (NPITI)</option>
                     </select>
                   </div>
 

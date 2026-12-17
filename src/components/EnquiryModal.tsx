@@ -16,7 +16,7 @@ export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
     phone: "",
     email: "",
     state: "Rajasthan (Nathdwara / Udaipur / Rajsamand)",
-    course: "B.Tech Computer Science & Engg",
+    course: "B.Tech Civil / Electrical / Mechanical / ECE",
   });
 
   if (!isOpen) return null;
@@ -147,15 +147,16 @@ export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
                     onChange={(e) => setFormData({ ...formData, course: e.target.value })}
                     className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-900"
                   >
-                    <option>B.Tech Computer Science &amp; Engg</option>
-                    <option>B.Tech Civil / Mechanical / Electrical</option>
+                    <option>B.Tech Civil / Electrical / Mechanical / ECE</option>
+                    <option>Polytechnic Diploma (Electrical / Mechanical)</option>
+                    <option>ITEP (B.Sc. B.Ed.) 2 Unit</option>
                     <option>BCA (Computer Applications)</option>
-                    <option>B.Sc / M.Sc Biotechnology &amp; Sciences</option>
-                    <option>B.Pharm / D.Pharm Pharmacy</option>
-                    <option>Integrated BA-B.Ed / B.Sc-B.Ed</option>
-                    <option>Diploma in Engineering (Polytechnic)</option>
-                    <option>MBA (Dual Specialization)</option>
-                    <option>ITI Electrician / Fitter</option>
+                    <option>B.Sc. (PCM, BCZ, PCC) / M.Sc.</option>
+                    <option>LL.B. / LL.M. (Nathdwara Law College)</option>
+                    <option>B.Sc. Ayurved Nursing (NCAN)</option>
+                    <option>DAN&amp;P — Ayurved Nursing &amp; Pharmacy (NANTC)</option>
+                    <option>PMKVY / RSLDC Skill Courses (NGI SDC)</option>
+                    <option>ITI Electrician / Fitter (NPITI)</option>
                   </select>
                 </div>
               </div>

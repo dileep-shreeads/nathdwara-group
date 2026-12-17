@@ -26,7 +26,7 @@ const STREAMS = [
   "Computer Applications",
   "Law",
   "Ayurveda Nursing",
-  "Medical Sciences",
+  "Skill Development",
   "Life Sciences",
   "Teacher Education",
   "Basic Sciences",

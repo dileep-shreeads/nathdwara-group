@@ -19,7 +19,7 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   title: "Nathdwara Group of Institutions (NGI) | Nathdwara, Rajasthan",
   description:
-    "Explore the six institutions in the Nathdwara Group, Rajasthan, including medical sciences, Ayurveda nursing, biotechnology and management, industrial training, law, and engineering.",
+    "Explore the seven constituent colleges and training centres in the Nathdwara Group, Rajasthan: NIBM, NLC, NIET, NPITI, NGI Skill Development Centre, NCAN, and NANTC.",
   keywords: [
     "Nathdwara Group of Institutions",
     "NGI",

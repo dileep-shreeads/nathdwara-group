@@ -49,12 +49,12 @@ export const DEFAULT_HEADER_CMS: HeaderCmsConfig = {
 
 export const DEFAULT_FOOTER_CMS: FooterCmsConfig = {
   affiliationsText:
-    "MLSU Udaipur · Dr. B. R. Ambedkar Law University, Jaipur · Dr. S. R. Rajasthan Ayurved University, Jodhpur · RTU Kota · AICTE · NCTE · BCI · NCVT",
+    "MLSU Udaipur · RTU Kota · BTER Jodhpur · Dr. B. R. Ambedkar Law University, Jaipur · Dr. S. R. Rajasthan Ayurved University, Jodhpur · RANC Jaipur · NCTE · AICTE · BCI · NCVT",
   antiRaggingHelpline: SITE_CONTACT.antiRaggingHelpline,
   brandTitle: "Nathdwara Group",
   brandSubtitle: "of Institutions",
   brandDescription:
-    "Six colleges on one campus at Upali Odan, Nathdwara — science and teacher education, law, engineering, medical science, Ayurveda nursing and industrial training.",
+    "Seven colleges and training centres on one campus at Upali Odan, Nathdwara — biotechnology & management, law, engineering & polytechnic, ITI, skill development, B.Sc. Ayurved nursing and DAN&P.",
   address: SITE_CONTACT.address,
   mapUrl: SITE_CONTACT.mapUrl,
   admissionPhone: SITE_CONTACT.admissionPhone,
@@ -114,21 +114,21 @@ export const DEFAULT_MAIN_CMS: MainWebsiteCmsConfig = {
       heading: "Ancient Wisdom. Modern Technical Ingenuity.",
       highlightText: "One Campus.",
       description:
-        "A 30-acre academic destination in Upali Oden, Nathdwara near Udaipur. Home to 6 premier constituent colleges offering AICTE, BCI, NCTE, NCVT approved programs affiliated with RTU Kota, MLSU Udaipur, ALU Jaipur & DSRRAU Jodhpur.",
+        "A 30-acre academic destination in Upali Oden, Nathdwara near Udaipur. Home to 7 constituent colleges & centres offering NCTE, AICTE, BCI, QCI & NCVT approved programs.",
       primaryCta: "Explore Programmes",
       secondaryCta: "Constituent Colleges",
       primaryLink: "/programs",
       secondaryLink: "#colleges",
       image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1800&q=80",
-      tag: "Estd. 2010 • 16+ Years Legacy",
+      tag: "Estd. 2010 • 17 Years Old Campus",
     },
     {
       id: "slide-2",
-      eyebrow: "RTU KOTA & AICTE APPROVED ENGINEERING",
+      eyebrow: "RTU KOTA, BTER JODHPUR & AICTE APPROVED",
       heading: "Nathdwara Institute of Engineering & Technology",
       highlightText: "(NIET)",
       description:
-        "Industry-focused B.Tech in Computer Science, Civil, Mechanical, and Electrical Engineering with modern computing labs, IoT and robotics workstations, and active corporate recruitment.",
+        "Offering B.Tech in Civil, Electrical, Mechanical, and Electronics & Communication Engineering plus Polytechnic Diplomas in Electrical and Mechanical Engineering.",
       primaryCta: "Engineering Degrees",
       secondaryCta: "Advanced Labs",
       primaryLink: "/programs",
@@ -166,18 +166,18 @@ export const DEFAULT_MAIN_CMS: MainWebsiteCmsConfig = {
     },
   ],
   heroQuickStats: [
-    { value: "16+", label: "Years Academic Legacy" },
-    { value: "6", label: "Constituent Colleges" },
-    { value: "23+", label: "Degree & Trade Tracks" },
+    { value: "17+", label: "Years Old Campus" },
+    { value: "7", label: "Colleges & Centres" },
+    { value: "25+", label: "Degree & Trade Tracks" },
     { value: "30+", label: "Acres Green Campus" },
   ],
   stats: NGI_STATS.map((s) => ({ ...s })),
   collegesSection: {
     badge: "Academic Wings • Nathdwara Campus",
-    heading: "Six Constituent Colleges.",
+    heading: "Seven Colleges & Centres.",
     highlightHeading: "One Standard of Excellence.",
     description:
-      "From Engineering and Computer Applications to Law, Medical Science, Ayurveda Nursing, and Industrial Training, each college delivers rigorous academics, dedicated laboratories, and university affiliations.",
+      "From Biotechnology & Management, Law, and Engineering to ITI, Skill Development, B.Sc. Ayurved Nursing, and DAN&P, each institute delivers rigorous academics and recognised university/council affiliations.",
   },
   pillarsSection: {
     badge: "THE NGI ADVANTAGE",
@@ -207,14 +207,14 @@ export const DEFAULT_MAIN_CMS: MainWebsiteCmsConfig = {
     heading: "Rooted in Mewar’s Heritage,",
     highlightHeading: "Committed to Future Excellence.",
     paragraphs: [
-      "Established in 2010 under the visionary aegis of the governing trust, Nathdwara Group of Institutions (NGI) has evolved into one of southern Rajasthan's most respected educational clusters. Situated in Upali Oden, Nathdwara, the group hosts six constituent colleges imparting education to students across Mewar and beyond.",
-      "With degrees awarded by RTU Kota, MLSU Udaipur, Dr. B. R. Ambedkar Law University Jaipur, and Dr. S. R. Rajasthan Ayurved University Jodhpur, curriculum aligned with NEP 2020, and approvals from AICTE, BCI, NCTE, and NCVT, students gain nationally recognized qualifications coupled with extensive laboratory practice.",
+      "Established in 2010 under the visionary aegis of the governing trust, Nathdwara Group of Institutions (NGI) has evolved into a 17-year-old academic landmark in southern Rajasthan. Situated in Upali Oden, Nathdwara, the group hosts seven constituent colleges and training centres.",
+      "With programmes approved by NCTE, AICTE, BCI, QCI, NCVT, and Govt. of Rajasthan, and affiliated to MLSU Udaipur, RTU Kota, BTER Jodhpur, Dr. B. R. Ambedkar Law University Jaipur, Dr. S. R. Rajasthan Ayurved University Jodhpur, and RANC Jaipur, students gain nationally recognised qualifications.",
     ],
     campusTag: "Nathdwara · Rajasthan",
-    campusHeadline: "One Campus. Six Colleges. Endless Possibilities.",
+    campusHeadline: "One Campus. Seven Colleges. Endless Possibilities.",
     campusSummary:
-      "A 30-acre academic township in Upali Oden, Nathdwara (near Udaipur), offering engineering, sciences, law, medical sciences, Ayurveda nursing, and industrial training.",
-    legacyNumber: "16+",
+      "A 30-acre One District One Green Champion campus in Upali Oden, Nathdwara (near Udaipur), offering biotechnology, law, engineering, polytechnic, ITI, skill development and Ayurved nursing.",
+    legacyNumber: "17+",
     legacyLabel: "Years of Legacy",
     image: "/institutions/niet-card.jpg",
   },

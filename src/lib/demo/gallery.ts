@@ -50,7 +50,9 @@ export const SEED_GALLERY: GalleryItem[] = [
   { id: "G-campus-niet", collegeId: "niet", category: "Campus", title: "NIET courtyard", src: "/institutions/niet-card.jpg", createdAt: at },
   { id: "G-campus-nlc", collegeId: "nlc", category: "Campus", title: "Nathdwara Law College", src: "/institutions/nlc-card.jpg", createdAt: at },
   { id: "G-campus-npiti", collegeId: "npiti", category: "Campus", title: "NPITI building", src: "/institutions/npiti-card.jpg", createdAt: at },
-  { id: "G-campus-vdsms", collegeId: "vdsms", category: "Campus", title: "VDSMS entrance", src: "/institutions/vdsms-card.jpg", createdAt: at },
+  { id: "G-campus-sdc", collegeId: "skill-centre", category: "Campus", title: "NGI Skill Development Centre", src: "/institutions/vdsms-card.jpg", createdAt: at },
+  { id: "G-campus-ncan", collegeId: "ayurved-nursing", category: "Campus", title: "Ayurved Nursing College", src: "/institutions/ayurved-nursing-card.jpg", createdAt: at },
+  { id: "G-campus-nantc", collegeId: "ayurved-training", category: "Campus", title: "Ayurved Nursing Training Centre", src: "/institutions/ayurved-nursing.jpg", createdAt: at },
 ];
 
 export const GALLERY_CATEGORIES = ["Campus", "Events", "Sports", "Academics"] as const;
